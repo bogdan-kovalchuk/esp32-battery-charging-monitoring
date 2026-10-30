@@ -2,10 +2,6 @@
 .DS_Store
 Thumbs.db
 ~$*
-.claude
-.agents
-CLAUDE.md
-AGENTS.md
 
 # VS Code: ignore only machine-local files, keep shared ones (extensions.json,
 # tasks.json) trackable.
@@ -13,7 +9,6 @@ AGENTS.md
 **/.vscode/c_cpp_properties.json
 **/.vscode/ipch/
 **/.vscode/launch.json
-**/.vscode/mcp.json
 **/.vscode/settings.json
 
 # PlatformIO build artifacts
@@ -28,10 +23,9 @@ AGENTS.md
 **/venv/
 *.egg-info/
 
-# Secrets — never commit these. Deliberately NOT path-anchored: the tree has
-# been re-laid-out once already, and an editor backup (secrets.h.orig) or an
-# older branch checkout would otherwise put a filled-in secrets file on a
-# committable path. The `!` lines re-admit the tracked templates.
+# Secrets – never commit these. Deliberately NOT path-anchored: a moved folder
+# or an editor backup (secrets.h.orig) would otherwise put a filled-in secrets
+# file on a committable path. The `!` lines re-admit the tracked templates.
 .env
 .env.*
 !.env.example
@@ -39,13 +33,12 @@ secrets.h
 secrets.h.*
 !secrets.h.example
 
-# KiCad hardware: design files and the production package are tracked; step
-# records, local history, per-user state and check outputs stay local.
+# KiCad hardware: design files and the production package are tracked; local
+# records and history, per-user state and check outputs stay local.
 hardware/*/evidence/
 hardware/*/review/
 hardware/**/.history/
 hardware/**/*-backups/
-hardware/**/.konnect/
 hardware/**/*.kicad_prl
 hardware/**/*.lck
 hardware/**/fp-info-cache
