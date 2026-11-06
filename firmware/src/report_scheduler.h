@@ -39,8 +39,6 @@ class ReportScheduler {
     nextReportAt_ = now + (success ? repeatIntervalMs : retryIntervalMs);
   }
 
-  BatteryState state() const { return state_; }
-
  private:
   static bool due(uint32_t now, uint32_t deadline) {
     return static_cast<int32_t>(now - deadline) >= 0;
