@@ -4,7 +4,7 @@
 
 // Runtime device configuration. Seeded from secrets.h on first boot, then
 // persisted in NVS and editable through the web UI. Everything the device
-// needs at runtime lives here — nothing outside configReset() reads secrets.h
+// needs at runtime lives here – nothing outside configReset() reads secrets.h
 // directly, so a field that is not in this struct cannot be changed without
 // reflashing.
 struct DeviceConfig {
@@ -28,7 +28,7 @@ struct DeviceConfig {
 constexpr float CFG_CRIT_VOLTAGE_MIN = 5.0f;
 constexpr float CFG_CRIT_VOLTAGE_MAX = 15.0f;
 constexpr unsigned long CFG_INTERVAL_MIN = 1;      // minutes
-constexpr unsigned long CFG_INTERVAL_MAX = 10080;  // minutes — one week
+constexpr unsigned long CFG_INTERVAL_MAX = 10080;  // minutes – one week
 
 // Hard limits imposed by the ESP32 WiFi stack. Exceeding them makes softAP()
 // either truncate silently or fail outright, so they are enforced rather than

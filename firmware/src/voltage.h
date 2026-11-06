@@ -7,7 +7,7 @@
 void voltageInit();
 
 // Powers the divider, averages NUM_SAMPLES readings, and powers it back down
-// again — unless a manual display window is open, in which case the gauge is
+// again – unless a manual display window is open, in which case the gauge is
 // left on. Blocks for roughly 300 ms, so call it only when a reading is
 // actually needed.
 float voltageRead();

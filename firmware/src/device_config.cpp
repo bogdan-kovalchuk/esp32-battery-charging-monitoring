@@ -253,7 +253,7 @@ void configLoad(DeviceConfig &cfg) {
   cfg.critInterval = prefs.getULong("critInterval", CRIT_INTERVAL);
 
   // Fields added in layout 1. On a layout 0 device these keys are absent, so
-  // the compile-time defaults apply — except for the host, which was stored
+  // the compile-time defaults apply – except for the host, which was stored
   // under the old "serverIP" name.
   cfg.serverHost = (storedVersion == 0)
                        ? prefs.getString("serverIP", SERVER_HOST)
