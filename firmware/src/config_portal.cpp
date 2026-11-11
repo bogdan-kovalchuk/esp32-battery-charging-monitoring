@@ -1,4 +1,5 @@
 #include "config_portal.h"
+#include "tls_config.h"
 #include <WebServer.h>
 #include <esp_system.h>
 
@@ -81,7 +82,9 @@ static void handleRoot() {
        String(pCfg->serverPort) + "' min='1' max='65535' required><br>";
   f += "TLS: <input type='checkbox' name='serverTls' value='1'";
   if (pCfg->serverTls) f += " checked";
-  f += "> (requires the compiled CA root)<br>";
+  f += serverTlsPossible(sizeof(SERVER_ROOT_CA))
+           ? "><br>"
+           : "> (not available: this build has no CA root)<br>";
   f += "Device ID: <input type='text' name='deviceId' value='" +
        escapeHtml(pCfg->deviceId) + "' maxlength='32' required><br>";
   // The current token is never rendered back: anyone who can view the page can
@@ -144,7 +147,7 @@ static void handleSave() {
   next.apSsid = server.arg("apSsid");
   next.webUser = server.arg("webUser");
 
-  // Blank secret fields mean "keep the current value" — that is the only way
+  // Blank secret fields mean "keep the current value" – that is the only way
   // to submit the form without re-typing every credential.
   if (server.arg("password").length() > 0) next.password = server.arg("password");
   if (server.arg("apiToken").length() > 0) next.apiToken = server.arg("apiToken");
@@ -162,9 +165,12 @@ static void handleSave() {
   // Reject rather than silently correct: a browser that bypassed the HTML
   // constraints is submitting something the operator did not intend.
   DeviceConfig checked = next;
-  if (!configClamp(checked)) {
+  // Checked here and not in configClamp(): correcting a stored setting at boot
+  // would send the API token over plain HTTP.
+  if (!configClamp(checked) ||
+      !serverTlsAllowed(next.serverTls, sizeof(SERVER_ROOT_CA))) {
     sendPage(400,
-             "<h1>Rejected</h1><p>One or more values are out of range:</p><ul>"
+             "<h1>Rejected</h1><p>One or more values are not accepted:</p><ul>"
              "<li>Critical voltage " +
                  String(CFG_CRIT_VOLTAGE_MIN, 1) + "&ndash;" +
                  String(CFG_CRIT_VOLTAGE_MAX, 1) + " V</li>"
@@ -179,6 +185,7 @@ static void handleSave() {
                  String(CFG_WEB_PASSWORD_MIN_LEN) + " characters</li>"
                  "<li>API token at least " + String(CFG_API_TOKEN_MIN_LEN) +
                  " characters</li>"
+                 "<li>TLS only with a CA root compiled into the firmware</li>"
                  "<li>No credential may be one of the defaults published in "
                  "the repository</li>"
                  "</ul><p><a href='/'>Back</a></p>");

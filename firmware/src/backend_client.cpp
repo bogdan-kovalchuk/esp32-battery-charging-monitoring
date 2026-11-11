@@ -39,6 +39,10 @@ static bool ensureTlsClock() {
 bool httpSend(const char *eventId, const char *msgType, float voltage) {
   if (!pCfg) return false;
 
+  if (!serverTlsAllowed(pCfg->serverTls, sizeof(SERVER_ROOT_CA))) {
+    Serial.println("TLS is on, but this build has no CA root: nothing sent");
+    return false;
+  }
   if (pCfg->serverTls && !ensureTlsClock()) {
     Serial.println("TLS aborted: could not synchronize wall clock");
     return false;
@@ -87,7 +91,7 @@ bool httpSend(const char *eventId, const char *msgType, float voltage) {
 
     // 401/403 mean the token is wrong; retrying cannot fix that.
     if (code == 401 || code == 403) {
-      Serial.printf("HTTP POST rejected (%d) — check API token\n", code);
+      Serial.printf("HTTP POST rejected (%d) – check API token\n", code);
       return false;
     }
 

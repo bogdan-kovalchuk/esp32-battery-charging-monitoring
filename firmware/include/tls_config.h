@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../src/server_tls.h"
+
 #ifdef BATTERY_MONITOR_CI
 #include "ci_secrets.h"
 #else
@@ -17,7 +19,7 @@
 #endif
 
 #if SERVER_USE_TLS
-static_assert(sizeof(SERVER_ROOT_CA) > 256,
+static_assert(serverTlsPossible(sizeof(SERVER_ROOT_CA)),
               "secrets.h: SERVER_ROOT_CA must contain the PEM root CA used "
               "to validate the backend certificate.");
 #endif
