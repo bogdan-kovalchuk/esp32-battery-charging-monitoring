@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import itertools
 import time
-from battery_monitor.config import load_config
+from battery_monitor.config import NO_ENV_FILE, load_config
 from battery_monitor.sender import MessageSender
 from tests.conftest import API_TOKEN, FakeSignalCli, make_env
 
@@ -81,8 +81,8 @@ def test_health_recovers_after_a_success(client, auth, fake_cli, sender):
     assert wait_for_failures(sender, 3)
     assert client.get("/healthcheck").status_code == 503
 
-    # The original implementation used a counter that never reset, so one
-    # transient failure pinned this endpoint at an error status forever.
+    # Only consecutive failures count: a transient failure must not pin this
+    # endpoint at an error status forever.
     fake_cli.mode = "ok"
     send(client, auth)
     assert wait_for_sent(sender, 1)
@@ -162,7 +162,9 @@ def test_version_label_is_escaped(client, auth, fake_cli):
 
 
 def test_metrics_can_be_opened_up(fake_cli):
-    config = load_config(environ=make_env(METRICS_REQUIRE_AUTH="false"))
+    config = load_config(
+        env_file=NO_ENV_FILE, environ=make_env(METRICS_REQUIRE_AUTH="false")
+    )
     from battery_monitor.app import create_app
 
     app = create_app(

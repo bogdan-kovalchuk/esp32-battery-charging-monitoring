@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-from battery_monitor.config import ConfigError, load_config
+from battery_monitor.config import NO_ENV_FILE, ConfigError, load_config
 from tests.conftest import API_TOKEN, GROUP_ID, SIGNAL_USER, make_env
 
 
 def test_valid_environment_loads():
-    config = load_config(environ=make_env())
+    config = load_config(env_file=NO_ENV_FILE, environ=make_env())
     assert config.signal_user == SIGNAL_USER
     assert config.signal_group_id == GROUP_ID
     assert config.api_token == API_TOKEN
@@ -24,14 +24,14 @@ def test_missing_required_value_is_fatal(missing):
     env = make_env()
     del env[missing]
     with pytest.raises(ConfigError) as exc:
-        load_config(environ=env)
+        load_config(env_file=NO_ENV_FILE, environ=env)
     assert missing in str(exc.value)
 
 
 @pytest.mark.parametrize("blank", ["", "   "])
 def test_whitespace_only_value_is_fatal(blank):
     with pytest.raises(ConfigError):
-        load_config(environ=make_env(API_TOKEN=blank))
+        load_config(env_file=NO_ENV_FILE, environ=make_env(API_TOKEN=blank))
 
 
 @pytest.mark.parametrize(
@@ -40,39 +40,38 @@ def test_whitespace_only_value_is_fatal(blank):
 )
 def test_invalid_phone_number_is_fatal(number):
     with pytest.raises(ConfigError) as exc:
-        load_config(environ=make_env(SIGNAL_USER=number))
+        load_config(env_file=NO_ENV_FILE, environ=make_env(SIGNAL_USER=number))
     assert "E.164" in str(exc.value)
 
 
 @pytest.mark.parametrize("token", ["change-me-to-random-string", "CHANGE_ME", "changeme"])
 def test_published_placeholder_token_is_fatal(token):
     with pytest.raises(ConfigError) as exc:
-        load_config(environ=make_env(API_TOKEN=token))
+        load_config(env_file=NO_ENV_FILE, environ=make_env(API_TOKEN=token))
     assert "placeholder" in str(exc.value)
 
 
 def test_short_token_is_fatal():
     with pytest.raises(ConfigError) as exc:
-        load_config(environ=make_env(API_TOKEN="short"))
+        load_config(env_file=NO_ENV_FILE, environ=make_env(API_TOKEN="short"))
     assert "16 characters" in str(exc.value)
 
 
 def test_placeholder_group_id_is_fatal():
     with pytest.raises(ConfigError):
-        load_config(environ=make_env(SIGNAL_GROUP_ID="your-signal-group-id"))
+        load_config(env_file=NO_ENV_FILE, environ=make_env(SIGNAL_GROUP_ID="your-signal-group-id"))
 
 
 @pytest.mark.parametrize("port", ["0", "65536", "-1"])
 def test_out_of_range_port_is_fatal(port):
     with pytest.raises(ConfigError):
-        load_config(environ=make_env(FLASK_PORT=port))
+        load_config(env_file=NO_ENV_FILE, environ=make_env(FLASK_PORT=port))
 
 
 def test_non_numeric_port_is_fatal():
-    # The original code did int(os.getenv(...)) at import time, so this raised
-    # an unhandled ValueError before anything could log it.
+    # Must be a ConfigError that can be logged, not a bare ValueError from int().
     with pytest.raises(ConfigError) as exc:
-        load_config(environ=make_env(FLASK_PORT="five thousand"))
+        load_config(env_file=NO_ENV_FILE, environ=make_env(FLASK_PORT="five thousand"))
     assert "integer" in str(exc.value)
 
 
@@ -81,13 +80,13 @@ def test_non_numeric_port_is_fatal():
     [("true", True), ("1", True), ("yes", True), ("false", False), ("0", False)],
 )
 def test_boolean_parsing(raw, expected):
-    config = load_config(environ=make_env(METRICS_REQUIRE_AUTH=raw))
+    config = load_config(env_file=NO_ENV_FILE, environ=make_env(METRICS_REQUIRE_AUTH=raw))
     assert config.metrics_require_auth is expected
 
 
 def test_invalid_boolean_is_fatal():
     with pytest.raises(ConfigError):
-        load_config(environ=make_env(METRICS_REQUIRE_AUTH="maybe"))
+        load_config(env_file=NO_ENV_FILE, environ=make_env(METRICS_REQUIRE_AUTH="maybe"))
 
 
 def test_env_file_is_read_and_environment_wins(tmp_path):
@@ -138,7 +137,7 @@ def test_bad_battery_monitor_env_path_is_fatal():
 
 
 def test_describe_sources_never_reveals_a_secret():
-    config = load_config(environ=make_env())
+    config = load_config(env_file=NO_ENV_FILE, environ=make_env())
     described = config.describe_sources()
     assert API_TOKEN not in described
     assert GROUP_ID not in described

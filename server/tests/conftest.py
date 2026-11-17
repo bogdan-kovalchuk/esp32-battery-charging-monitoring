@@ -64,9 +64,9 @@ def make_env(**overrides) -> dict[str, str]:
 @pytest.fixture
 def config():
     # NO_ENV_FILE, not None: None means "use the normal resolution order",
-    # which reads server/.env if one exists. Every deployment box has one, so
-    # without this the suite would pick up real settings and fail there while
-    # passing on a clean checkout.
+    # which reads server/.env if one exists. A configured checkout has one,
+    # so without this the suite would pick up real settings and fail there
+    # while passing on a clean checkout.
     return load_config(env_file=NO_ENV_FILE, environ=make_env())
 
 
