@@ -9,7 +9,9 @@
 
 #include "../../include/app_config.h"
 #include "../../src/voltage_math.h"
+#include "../../src/report_queue.h"
 #include "../../src/report_scheduler.h"
+#include "../../src/server_tls.h"
 
 // Reproduces the divider maths independently of the implementation, so a typo
 // in voltage_math.h cannot be mirrored by a typo in the expected value.
@@ -125,6 +127,86 @@ void test_scheduler_deadlines_survive_millis_rollover(void) {
 void setUp(void) {}
 void tearDown(void) {}
 
+struct FakeBackend {
+  bool accepts;
+  PendingReport received[16];
+  size_t count;
+
+  bool operator()(const PendingReport &report) {
+    received[count++] = report;
+    return accepts;
+  }
+};
+
+void test_rejected_alert_is_delivered_after_the_recovery(void) {
+  ReportScheduler scheduler(60000);
+  ReportQueue queue;
+  FakeBackend backend = {};
+
+  queue.add(scheduler.recordSample(0, true), 10.8f);
+  TEST_ASSERT_FALSE(queue.deliver([&](const PendingReport &r) { return backend(r); }));
+  scheduler.recordSendResult(0, false, 1000, 60000);
+
+  // The battery recovers before the backend accepts anything
+  queue.add(scheduler.recordSample(60000, false), 12.4f);
+  backend = {};
+  backend.accepts = true;
+  TEST_ASSERT_TRUE(queue.deliver([&](const PendingReport &r) { return backend(r); }));
+
+  TEST_ASSERT_EQUAL(2, backend.count);
+  TEST_ASSERT_TRUE(backend.received[0].type == ReportDecision::ALERT);
+  TEST_ASSERT_EQUAL_FLOAT(10.8f, backend.received[0].voltage);
+  TEST_ASSERT_EQUAL_UINT32(1, backend.received[0].sequence);
+  TEST_ASSERT_TRUE(backend.received[1].type == ReportDecision::INFO);
+  TEST_ASSERT_EQUAL_FLOAT(12.4f, backend.received[1].voltage);
+  TEST_ASSERT_EQUAL_UINT32(2, backend.received[1].sequence);
+  TEST_ASSERT_EQUAL(0, queue.size());
+}
+
+void test_retry_keeps_the_report_and_its_sequence(void) {
+  ReportQueue queue;
+  FakeBackend backend = {};
+  queue.add(ReportDecision::NONE, 12.0f);
+  TEST_ASSERT_EQUAL(0, queue.size());
+
+  queue.add(ReportDecision::ALERT, 10.8f);
+  queue.deliver([&](const PendingReport &r) { return backend(r); });
+  queue.add(ReportDecision::ALERT, 10.5f);  // retry deadline, same state
+  backend.accepts = true;
+  TEST_ASSERT_TRUE(queue.deliver([&](const PendingReport &r) { return backend(r); }));
+  TEST_ASSERT_EQUAL(2, backend.count);
+  TEST_ASSERT_EQUAL_UINT32(backend.received[0].sequence, backend.received[1].sequence);
+  TEST_ASSERT_EQUAL_FLOAT(10.8f, backend.received[1].voltage);
+
+  queue.add(ReportDecision::ALERT, 10.4f);  // reminder after the acceptance
+  TEST_ASSERT_TRUE(queue.deliver([&](const PendingReport &r) { return backend(r); }));
+  TEST_ASSERT_EQUAL_UINT32(2, backend.received[2].sequence);
+}
+
+void test_full_queue_keeps_alerts_and_the_newest_state(void) {
+  ReportQueue queue;
+  // ALERT 1, INFO 2, ALERT 3 ... INFO 10: two more than fit
+  for (int i = 1; i <= 10; i++) {
+    queue.add(i % 2 ? ReportDecision::ALERT : ReportDecision::INFO, (float)i);
+  }
+  TEST_ASSERT_EQUAL(ReportQueue::CAPACITY, queue.size());
+
+  FakeBackend backend = {};
+  backend.accepts = true;
+  TEST_ASSERT_TRUE(queue.deliver([&](const PendingReport &r) { return backend(r); }));
+  const uint32_t expected[] = {1, 3, 5, 6, 7, 8, 9, 10};
+  for (size_t i = 0; i < ReportQueue::CAPACITY; i++) {
+    TEST_ASSERT_EQUAL_UINT32(expected[i], backend.received[i].sequence);
+  }
+}
+
+void test_server_tls_needs_a_compiled_root_ca(void) {
+  TEST_ASSERT_TRUE(serverTlsAllowed(false, sizeof("")));
+  TEST_ASSERT_FALSE(serverTlsAllowed(true, sizeof("")));
+  TEST_ASSERT_FALSE(serverTlsAllowed(true, 256));
+  TEST_ASSERT_TRUE(serverTlsAllowed(true, 257));
+}
+
 int main(int, char **) {
   UNITY_BEGIN();
   RUN_TEST(test_voltage_convert_zero);
@@ -139,5 +221,9 @@ int main(int, char **) {
   RUN_TEST(test_scheduler_retries_failed_send);
   RUN_TEST(test_scheduler_invalid_sample_is_bounded);
   RUN_TEST(test_scheduler_deadlines_survive_millis_rollover);
+  RUN_TEST(test_rejected_alert_is_delivered_after_the_recovery);
+  RUN_TEST(test_retry_keeps_the_report_and_its_sequence);
+  RUN_TEST(test_full_queue_keeps_alerts_and_the_newest_state);
+  RUN_TEST(test_server_tls_needs_a_compiled_root_ca);
   return UNITY_END();
 }
