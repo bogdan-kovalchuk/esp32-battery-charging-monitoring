@@ -46,6 +46,17 @@ def test_alert_below_critical_names_the_threshold(client, auth, fake_cli, sender
     ]
 
 
+def test_alert_at_exactly_the_critical_voltage_names_the_threshold(client, auth, fake_cli, sender):
+    post_send(
+        client, auth, device_id="BATT#1", msg_type="ALERT", voltage=11.0, critical_voltage=11.0
+    )
+    assert sender.wait_idle()
+    assert fake_cli.sent == [
+        "ALERT BATT#1: Voltage 11.0 V is at or below critical 11.0 V. "
+        "Charge the battery."
+    ]
+
+
 def test_alert_without_critical_voltage_is_plain(client, auth, fake_cli, sender):
     post_send(client, auth, device_id="BATT#1", msg_type="ALERT", voltage=12.0)
     assert sender.wait_idle()
@@ -117,15 +128,16 @@ def test_missing_required_field(client, auth, field):
 
 @pytest.mark.parametrize("voltage", ["12.5", None, True, False, [], {}])
 def test_non_numeric_voltage_is_a_400_not_a_500(client, auth, voltage):
-    # The original code compared a string to a float and raised TypeError,
-    # turning a bad request into an unhandled 500.
+    # Comparing a string to a float raises TypeError, which would turn a bad
+    # request into an unhandled 500.
     response = client.post(
         "/send",
-        json={"device_id": "B", "msg_type": "ALERT", "voltage": voltage,
-              "critical_voltage": 11.0},
+        json={"event_id": "e1", "device_id": "B", "msg_type": "ALERT",
+              "voltage": voltage, "critical_voltage": 11.0},
         headers=auth,
     )
     assert response.status_code == 400
+    assert "voltage" in response.get_json()["error"]
 
 
 @pytest.mark.parametrize("voltage", [1e9, -1e9])
@@ -140,11 +152,12 @@ def test_non_finite_voltage_is_rejected(client, auth):
     # reach the handler and must be rejected explicitly.
     response = client.post(
         "/send",
-        data='{"device_id":"B","msg_type":"INFO","voltage":NaN}',
+        data='{"event_id":"e1","device_id":"B","msg_type":"INFO","voltage":NaN}',
         content_type="application/json",
         headers=auth,
     )
     assert response.status_code == 400
+    assert "voltage" in response.get_json()["error"]
 
 
 @pytest.mark.parametrize("msg_type", ["UNKNOWN", "", 5, None, ["INFO"]])

@@ -69,7 +69,8 @@ def test_non_ascii_auth_header_on_healthcheck(client, header):
 def test_huge_integer_is_a_400_not_a_500(client, auth, field):
     huge = "1" + "0" * 400
     body = (
-        '{"device_id":"B","msg_type":"ALERT","voltage":%s,"critical_voltage":%s}'
+        '{"event_id":"e1","device_id":"B","msg_type":"ALERT",'
+        '"voltage":%s,"critical_voltage":%s}'
         % (huge if field == "voltage" else "12.5",
            huge if field == "critical_voltage" else "11.0")
     )
@@ -77,14 +78,19 @@ def test_huge_integer_is_a_400_not_a_500(client, auth, field):
         "/send", data=body, content_type="application/json", headers=auth
     )
     assert response.status_code == 400
+    assert response.get_json()["error"].startswith(field)
 
 
 def test_huge_negative_integer_is_rejected(client, auth):
-    body = '{"device_id":"B","msg_type":"INFO","voltage":-1%s}' % ("0" * 400)
+    body = (
+        '{"event_id":"e1","device_id":"B","msg_type":"INFO","voltage":-1%s}'
+        % ("0" * 400)
+    )
     response = client.post(
         "/send", data=body, content_type="application/json", headers=auth
     )
     assert response.status_code == 400
+    assert "voltage" in response.get_json()["error"]
 
 
 # -- message forgery ---------------------------------------------------------
@@ -317,7 +323,7 @@ def test_default_env_file_is_not_read_when_opted_out(tmp_path, monkeypatch):
 def test_e164_regex_does_not_accept_a_trailing_newline():
     """`$` also matches before a trailing newline; the pattern must use `\\Z`.
 
-    load_config strips its inputs, so this is not reachable through it today —
+    load_config strips its inputs, so this is not reachable through it today –
     the test guards the pattern itself against a future caller that does not.
     """
     from battery_monitor.config import E164_RE
