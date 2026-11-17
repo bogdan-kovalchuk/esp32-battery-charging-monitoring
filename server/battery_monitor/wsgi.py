@@ -4,9 +4,8 @@ Run with:
 
     python -m battery_monitor.wsgi
 
-The previous implementation called ``app.run()``, which is the Flask
-development server — single-threaded, no request limits, and explicitly not
-meant to face a network. waitress is a pure-Python WSGI server with no build
+``app.run()`` would start the Flask development server, which is explicitly
+not meant to face a network. waitress is a pure-Python WSGI server with no build
 dependencies, which suits a small VPS.
 """
 

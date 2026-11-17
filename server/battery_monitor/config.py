@@ -3,14 +3,14 @@
 Resolution order for the .env file, first hit wins:
 
 1. the ``env_file`` argument to :func:`load_config` (used by the tests);
-2. ``$BATTERY_MONITOR_ENV`` — an absolute path, for deployments that keep
+2. ``$BATTERY_MONITOR_ENV`` – an absolute path, for deployments that keep
    secrets outside the checkout;
-3. ``server/.env`` — resolved relative to *this file*, not to the process
+3. ``server/.env`` – resolved relative to *this file*, not to the process
    working directory, so a systemd unit with the wrong ``WorkingDirectory``
    still finds it.
 
 Real environment variables always win over the file: the file only fills in
-what the environment has not already set. Nothing here has a usable default —
+what the environment has not already set. Nothing here has a usable default –
 a missing or obviously-placeholder secret raises :class:`ConfigError` at
 startup rather than letting the service run in an insecure state.
 """
@@ -27,10 +27,10 @@ from dotenv import dotenv_values
 
 # server/battery_monitor/config.py -> server/
 #
-# This only resolves usefully when running from the checkout, which is how the
-# systemd unit in README.md runs it. After `pip install .` it would
-# point at site-packages, so an installed deployment must set
-# BATTERY_MONITOR_ENV or pass the values as real environment variables.
+# This only resolves usefully when running from the checkout, as README.md
+# describes. After `pip install .` it would point at site-packages, so an
+# installed deployment must set BATTERY_MONITOR_ENV or pass the values as real
+# environment variables.
 PACKAGE_DIR = Path(__file__).resolve().parent
 SERVER_DIR = PACKAGE_DIR.parent
 DEFAULT_ENV_FILE = SERVER_DIR / ".env"
@@ -57,7 +57,7 @@ MIN_API_TOKEN_LENGTH = 16
 
 # Sentinel for "read no .env file at all". Passing None means "use the normal
 # resolution order", which would silently pick up a developer's real
-# server/.env — the tests need a way to opt out entirely.
+# server/.env – the tests need a way to opt out entirely.
 NO_ENV_FILE = object()
 
 
@@ -70,7 +70,7 @@ class Config:
     """Fully validated runtime settings. Constructed only by load_config()."""
 
     # Signal identity. signal_user is the phone number registered with
-    # signal-cli — this is the "where does the phone number come from" answer:
+    # signal-cli – this is the "where does the phone number come from" answer:
     # SIGNAL_USER in the .env file described in this module's docstring.
     signal_user: str
     signal_group_id: str
@@ -109,7 +109,7 @@ class Config:
     env_file: Path | None = field(default=None, compare=False)
 
     def describe_sources(self) -> str:
-        """Human-readable summary for startup logs — no secret values."""
+        """Human-readable summary for startup logs – no secret values."""
         origin = str(self.env_file) if self.env_file else "environment only"
         return (
             f"config loaded from {origin}: "

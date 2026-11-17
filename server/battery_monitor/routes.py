@@ -32,7 +32,7 @@ def _authorized(config: Config) -> bool:
 
     Compares bytes, not str. Werkzeug decodes header bytes as latin-1, so any
     byte >= 0x80 produces a non-ASCII str and ``hmac.compare_digest`` on two
-    such str raises TypeError — an unauthenticated 500 on every endpoint.
+    such str raises TypeError – an unauthenticated 500 on every endpoint.
     """
     header = request.headers.get("Authorization", "")
     expected = f"Bearer {config.api_token}"
@@ -109,7 +109,7 @@ def create_blueprint(
 
     @bp.get("/signal-cli/version")
     def signal_version():
-        # Same disclosure as /metrics — an exact dependency version is useful
+        # Same disclosure as /metrics – an exact dependency version is useful
         # to an attacker, so it is gated by the same switch.
         if config.metrics_require_auth and not _authorized(config):
             return jsonify(error="Unauthorized"), 401
@@ -166,7 +166,7 @@ def create_blueprint(
             f"battery_monitor_healthy {1 if status == 'healthy' else 0}",
         ]
         # Version strings come from a subprocess and from GitHub, so they are
-        # escaped rather than interpolated raw — an unescaped quote would
+        # escaped rather than interpolated raw – an unescaped quote would
         # corrupt the whole exposition format.
         if local:
             lines += [

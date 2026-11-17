@@ -4,7 +4,7 @@ version = "1.0.0"
 description = "Flask backend relaying ESP32 battery readings to a Signal group"
 requires-python = ">=3.10"
 # Single source of truth for dependencies is requirements.txt, which is what
-# the deployment docs and systemd unit install from.
+# README.md and the CI workflow install from.
 dynamic = ["dependencies"]
 
 [build-system]
