@@ -1,0 +1,4 @@
+# Local build output and per-run logs written by host/run_auto.py
+fw/.pio/
+results/
+__pycache__/
