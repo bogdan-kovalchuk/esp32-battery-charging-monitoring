@@ -1,5 +1,7 @@
 # ESP32 Battery Charging Monitor
 
+[![ci](https://github.com/bogdan-kovalchuk/esp32-battery-charging-monitoring/actions/workflows/ci.yml/badge.svg)](https://github.com/bogdan-kovalchuk/esp32-battery-charging-monitoring/actions/workflows/ci.yml)
+
 An ESP32-based 12 V battery voltage monitor. The firmware measures battery
 voltage, while a Flask backend delivers notifications to a Signal group through
 `signal-cli`.
@@ -10,9 +12,10 @@ ESP32 -- HTTP or HTTPS --> Flask -- SQLite outbox --> signal-cli --> Signal grou
 
 ## Features
 
-- Voltage sampling every 60 seconds
+- Voltage sampling every 60 seconds while WiFi is connected
 - Immediate `ALERT` when voltage drops to or below the critical threshold
 - Immediate `INFO` when voltage recovers
+- Undelivered state changes stay queued on the device and are sent in order
 - Separate reminder intervals for INFO and ALERT states
 - Fallback WiFi access point with a web configuration form
 - CRC-protected ESP32 configuration stored in alternating NVS slots
@@ -39,11 +42,17 @@ dedicated board: ESP32-S3-WROOM-1-N16R8, Ra-02 433 MHz LoRa, ADS1115 battery
 voltage measurement for 6-24 V systems (48 V by a part swap), switched LED
 voltmeter output; 4 layers, 62 x 50 mm, hand assembly.
 
+![Rev-a board 1 during hand assembly, without the LoRa module and connectors](docs/images/board-rev-a.jpg)
+
+Rev-a board 1 during hand assembly: the LoRa module `U401`, the battery terminal wires and the
+connectors for the voltmeter and the button are not fitted yet. One board label is masked.
+
 | Path | Content |
 |---|---|
 | `hardware/battery-monitor-rev-a/*.kicad_*`, `lib/`, `3dmodels/` | KiCad 10 schematic (5 sheets), board, design rules, project library and 3D models |
 | [`production/`](hardware/battery-monitor-rev-a/production/README.md) | Gerber ZIP for a standard JLCPCB 4-layer order, drill, IPC-D-356, BOM, purchase workbook, schematic PDF, assembly drawings, STEP, `manifest.sha256` |
 | [`ASSEMBLY-NOTES.md`](hardware/battery-monitor-rev-a/production/03-documentation/ASSEMBLY-NOTES.md) | Pin map, hand-assembly order, firmware obligations, bring-up tests |
+| [`bringup/`](hardware/battery-monitor-rev-a/bringup/README.md) | Bring-up test kit (test firmware, host scripts, plan) and the owner-reported [stage A results](hardware/battery-monitor-rev-a/bringup/RESULTS.md) of three boards; stages B and C pending |
 
 The firmware in `firmware/` still targets the ESP32 DevKit prototype below; it
 is not yet ported to the ESP32-S3 and the rev-a pin map.
@@ -103,7 +112,9 @@ To enable HTTPS, select the TLS port and provide the PEM CA root:
   "-----END CERTIFICATE-----\n"
 ```
 
-The CA root is required only when HTTPS is enabled.
+The CA root is required only when HTTPS is enabled. It is part of the build: the
+configuration form accepts the TLS option only when the firmware was built with
+one.
 
 ### Fallback access point
 
@@ -141,6 +152,16 @@ SIGNAL_USER=+380XXXXXXXXX
 SIGNAL_GROUP_ID=group-id
 API_TOKEN=same-token-as-in-firmware
 ```
+
+By default the backend listens on `127.0.0.1` only, so an ESP32 cannot reach it.
+Choose one of these:
+
+- Trusted local network, plain HTTP: set `FLASK_HOST=0.0.0.0` in `.env` and allow
+  the port in the firewall. On the device use the computer's LAN address as
+  `SERVER_HOST` and `5000` as `SERVER_PORT`. The API token then crosses the
+  network unencrypted.
+- Any other network: keep `127.0.0.1`, put a reverse proxy with TLS in front, and
+  use its host name and port with [HTTPS](#http-and-https) on the device.
 
 Start the backend:
 
@@ -201,6 +222,8 @@ with the `esp32dev` environment and your own `secrets.h`.
 - HTTP does not encrypt the API token; enable HTTPS on untrusted networks.
 - The ESP32 configuration portal uses HTTP.
 - ESP32 NVS is not encrypted.
+- Undelivered reports are kept in RAM: a restart loses them. The queue holds 8;
+  when it is full, the oldest `INFO` is dropped before any `ALERT`.
 - Devices using the same `API_TOKEN` share access. Use individual tokens when
   separate device identities are required.
 
