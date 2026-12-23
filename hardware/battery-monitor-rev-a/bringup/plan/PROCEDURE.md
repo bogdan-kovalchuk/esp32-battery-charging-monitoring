@@ -4,9 +4,10 @@ Follow this order for every assembled `battery-monitor rev-a` board. Full method
 `plan/TEST-PLAN.md` (test IDs in brackets). Record every reading in `results/board<N>/<YYYYMMDD>/measurements.md`,
 started from `plan/TEMPLATE-measurements.md`.
 
-**Current build note (no LoRa):** `U401` (Ra-02) is not fitted on board 1; on boards 2 and 3 inspect whether it is. Steps 1–7 test every other subsystem on the board
-(power, USB, ESP32-S3, ADS1115 + divider, voltmeter switch & sense, external button, LEDs, Wi-Fi/BLE, deep sleep,
-endurance). Step 8 lists the exact follow-up pass to run after `U401` is soldered.
+**LoRa module:** `U401` (Ra-02) is not fitted on board 1. On boards 2 and 3 it gave no SPI answer and its fitment is not
+confirmed (`RESULTS.md`), so look first. Steps 1–7 test everything else on the board (power, USB, ESP32-S3, ADS1115 +
+divider, voltmeter switch & sense, external button, LEDs, Wi-Fi/BLE, deep sleep, endurance). Step 8 is for boards with
+`U401`.
 
 Two roles: the **owner** at the bench (soldering iron, multimeter, 12 V PSU) and the **operator** at the laptop (scripts,
 serial port). The operator names the probe points and expected readings, sends commands, and logs results.
@@ -41,7 +42,7 @@ Assembly reference: [`assembly-top.pdf`](../../production/03-documentation/assem
 | 1.1 | **Rail resistance to `GND`** (`TP103`, meter in Ohms) [PWR-01A]:<br>- `VBAT_FUSED` (`F101` pad 2) to `TP103`<br>- `VIN_PROT` (`C101` `+`) to `TP103`<br>- `+3V3` (`TP102`) to `TP103` | High and rising (capacitors charging; `VBAT_FUSED` settles near `~230 kOhm` due to `R304+R305`). **STOP** if `< 1 kOhm` on any rail! |
 | 1.2 | **Diode-mode check of `D102` and `D101`** [PWR-01A]:<br>- **`D102`:** red probe on `C101` `+` (`VIN_PROT`), black on `TP103` (`GND`).<br>- **`D101`:** red probe on `F101` pad 2 (`VBAT_FUSED`), black on `C101` `+` (`VIN_PROT`); then swap leads. | **`D102`: OL** (or `> 1.5 V`). **~0.5–0.7 V = `D102` REVERSED -> STOP!** (Blows `F101` on first power.)<br>**`D101`:** `0.20–0.45 V` forward, `OL` reverse. |
 | 1.3 | **Voltmeter connector & gate check** [GAUGE-01 / B13]:<br>- `J503.1` (`+`) to `J503.2` (`GND`)<br>- `J503.3` (`SNS`) to `J503.2` (`GND`)<br>- `Q501` pin 1 (`GAUGE_GATE`) to `TP103` (`GND`) | No short on `J503.1`; `J503.3` > `200 kOhm` (`R512` 10k + `R304/R305` 230k); `Q501` gate `> 1 MOhm` (rising). |
-| 1.4 | **Unpopulated `U401` pad check** (since LoRa is not soldered): confirm no solder bridges between `U401` pads 1–16; check `R401`/`C401`/`C402` state (fitted or deferred) and note in `measurements.md`. | No bridges on `U401` pads. |
+| 1.4 | **`U401` pad check** (if the module is not soldered): confirm no solder bridges between `U401` pads 1–16; check `R401`/`C401`/`C402` state (fitted or deferred) and note in `measurements.md`. | No bridges on `U401` pads. |
 
 ## 2. First power, USB enumeration, and first proof (owner + operator, ~10 min)
 
@@ -53,11 +54,10 @@ Assembly reference: [`assembly-top.pdf`](../../production/03-documentation/assem
 | 2.4 | owner + operator | Plug 12 V PSU back into mains (with USB-C in `J201`) [USB-01]. | Windows: `USB JTAG/serial debug unit` (`VID_303A&PID_1001`), serial port appears (blank flash re-enumerates ~1/s, normal). |
 | 2.5 | operator | `PY -m esptool --port PORT --after no-reset flash-id` [MCU-01]. | `ESP32-S3 (QFN56)`, 16 MB quad flash; record the MAC only in the local `measurements.md` (ignored by Git), never in `RESULTS.md`. |
 | 2.6 | operator | `python -m platformio run -d fw -t upload --upload-port PORT` [USB-01]. | `SUCCESS`, hashes verified, no buttons needed. |
-| 2.7 | operator + owner | Announce the start, then run `PY host/hold.py PORT 6 "led both blink"` [LED-01, LED-02]. | Five alternating cycles on **`D501`** (yellow-green `STATUS`) and **`D502`** (red `ALERT`). Both turn off at the end. Record the owner's observations and keep the firmware command log. |
+| 2.7 | operator + owner | `PY host/hold.py PORT 6 "led both blink"` [LED-01, LED-02]. | Five alternating cycles on **`D501`** (yellow-green `STATUS`) and **`D502`** (red `ALERT`). Both turn off at the end. Note what was seen and keep the log. |
 
 If either LED is hard to see during the blink test, command steady light on that LED alone (`led status on` or
-`led alert on`), confirm it visually and finish with `led both off` or repeat `led both blink`. Board 2 on
-2026-12-01 used `led alert on` to confirm `D502` after the initial observation was uncertain.
+`led alert on`), confirm it visually and finish with `led both off` or repeat `led both blink`.
 
 **No serial port at step 2.4?** Work down this list before reflowing anything:
 
@@ -170,7 +170,7 @@ Meter in **V (`F1`)**, black lead on `TP103` (`GND`) or `J503.2` (`GND`) unless 
 ## 8. Deferred: after soldering `U401` (Ra-02 433 MHz LoRa)
 
 1. Before soldering `U401`: inspect its underside for exposed copper over F.Cu tracks (keep a photo with the local records); verify `U401` pad 3 = `+3V3`, pads 1/2/9/16 = `GND`, and `R401`/`C401`/`C402` fitted.
-2. Solder `U401` by iron (careful near `C105–C107`), wash flux, repeat step 1.1 (`+3V3`-GND no short), attach **433 MHz antenna on U.FL**.
+2. Solder `U401` by iron (careful near `C105–C107`), wash flux, repeat step 1.1 (`+3V3`-GND no short), attach **433 MHz antenna on the Ra-02 IPEX connector**.
 3. With `setpat.py`: `lora_id` (`0x12`), `lora_reset_test` (`GPIO15` open-drain, F11), `lora_cad`, then `lora_reset_test` and `lora_cad` once more (the radio must be set up again after a reset), `lora_sweep`, `lora_tx_low ANTENNA_FITTED` (`+2 dBm`, `433.92 MHz`). Noise floor (B8): `PY host/hold.py PORT 25 "lora_rssi 20"`, then `PY host/hold.py PORT 30 "lora_rssi 20 WIFI_LOAD"`; the two `avg_dbm` values differ by `<= 3 dB`.
 4. I2C during simultaneous Wi-Fi + LoRa TX (B14) [I2C-03]: `PY host/hold.py PORT 130 "i2c_stress 120 ANTENNA_FITTED"`. Expect `I2C-03` `PASS`: 0 errors, `reads_on_air` `>= 30`, `lora_tx_fails` `0`, `lora_duty_pct` `<= 1.00`. `INFO` with `present: false` means that `U401` gave no answer and nothing was tested. This command has not run on a board yet: check the first record by hand.
 5. With `J503` empty: `PY host/run_auto.py --port PORT --board <N> --u401-fitted` (a silent module is then `FAIL`; expect 23 passed checks) and `SLP-01` again (verify Ra-02 sleep current, F8; `lora_asleep` must be `true` in the line before sleep).

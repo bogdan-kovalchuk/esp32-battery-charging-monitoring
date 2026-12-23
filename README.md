@@ -38,9 +38,11 @@ ESP32 -- HTTP or HTTPS --> Flask -- SQLite outbox --> signal-cli --> Signal grou
 ### Rev-a PCB
 
 [`hardware/battery-monitor-rev-a/`](hardware/battery-monitor-rev-a/) is a
-dedicated board: ESP32-S3-WROOM-1-N16R8, Ra-02 433 MHz LoRa, ADS1115 battery
-voltage measurement for 6-24 V systems (48 V by a part swap), switched LED
-voltmeter output; 4 layers, 62 x 50 mm, hand assembly.
+dedicated board for 6-24 V batteries: ESP32-S3-WROOM-1-N16R8, ADS1115 for the
+battery voltage, a switched output for an LED voltmeter and a place for a Ra-02
+433 MHz LoRa module. 4 layers, 62 x 50 mm, hand assembly. The
+[schematic PDF](hardware/battery-monitor-rev-a/production/03-documentation/battery-monitor-rev-a-schematic.pdf)
+is the quickest way in.
 
 ![Rev-a board 1 during hand assembly, without the LoRa module and connectors](docs/images/board-rev-a.jpg)
 
@@ -50,9 +52,9 @@ connectors for the voltmeter and the button are not fitted yet. One board label 
 | Path | Content |
 |---|---|
 | `hardware/battery-monitor-rev-a/*.kicad_*`, `lib/`, `3dmodels/` | KiCad 10 schematic (5 sheets), board, design rules, project library and 3D models |
-| [`production/`](hardware/battery-monitor-rev-a/production/README.md) | Gerber ZIP for a standard JLCPCB 4-layer order, drill, IPC-D-356, BOM, purchase workbook, schematic PDF, assembly drawings, STEP, `manifest.sha256` |
-| [`ASSEMBLY-NOTES.md`](hardware/battery-monitor-rev-a/production/03-documentation/ASSEMBLY-NOTES.md) | Pin map, hand-assembly order, firmware obligations, bring-up tests |
-| [`bringup/`](hardware/battery-monitor-rev-a/bringup/README.md) | Bring-up test kit (test firmware, host scripts, plan) and the owner-reported [stage A results](hardware/battery-monitor-rev-a/bringup/RESULTS.md) of three boards; stages B and C pending |
+| [`production/`](hardware/battery-monitor-rev-a/production/README.md) | Gerbers and drill files, BOM, purchase workbook, schematic PDF, assembly drawings, STEP; board revisions and errata |
+| [`ASSEMBLY-NOTES.md`](hardware/battery-monitor-rev-a/production/03-documentation/ASSEMBLY-NOTES.md) | Soldering order, wiring, pin map, what the firmware must do, bring-up tests |
+| [`bringup/`](hardware/battery-monitor-rev-a/bringup/README.md) | Test firmware, host scripts and test plan. Three boards passed the [automatic checks](hardware/battery-monitor-rev-a/bringup/RESULTS.md) (stage A, own record, raw logs not published); bench measurements and LoRa (stages B and C) are pending |
 
 The firmware in `firmware/` still targets the ESP32 DevKit prototype below; it
 is not yet ported to the ESP32-S3 and the rev-a pin map.

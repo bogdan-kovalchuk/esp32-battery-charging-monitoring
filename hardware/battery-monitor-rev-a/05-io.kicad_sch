@@ -3,7 +3,12 @@
 	(generator "eeschema")
 	(generator_version "10.0")
 	(uuid "e9fd8643-a4ca-456d-98a8-db007734053c")
-	(paper "A3")
+	(paper "A4")
+	(title_block
+		(title "Battery monitor: voltmeter switch, button, LEDs")
+		(date "2026-12-24")
+		(rev "A")
+	)
 	(lib_symbols
 		(symbol "Connector:Conn_01x02_Pin"
 			(pin_names
@@ -373,651 +378,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Generic:Conn_01x04"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x04"
-				(at 0 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x04_1_1"
-				(rectangle
-					(start -1.27 3.81)
-					(end 1.27 -6.35)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 2.667)
-					(end 0 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -4.953)
-					(end 0 -5.207)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -5.08 0)
-					(length 3.81)
-					(name "Pin_4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Connector_Generic:Conn_01x06"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x06"
-				(at 0 -10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x06_1_1"
-				(rectangle
-					(start -1.27 6.35)
-					(end 1.27 -8.89)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 5.207)
-					(end 0 4.953)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 2.667)
-					(end 0 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -4.953)
-					(end 0 -5.207)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -7.493)
-					(end 0 -7.747)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 5.08 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -5.08 0)
-					(length 3.81)
-					(name "Pin_5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -7.62 0)
-					(length 3.81)
-					(name "Pin_6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Device:C"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0.254)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "C"
-				(at 0.635 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "C"
-				(at 0.635 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" ""
-				(at 0.9652 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Unpolarized capacitor"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "cap capacitor"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "C_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "C_0_1"
-				(polyline
-					(pts
-						(xy -2.032 0.762) (xy 2.032 0.762)
-					)
-					(stroke
-						(width 0.508)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.032 -0.762) (xy 2.032 -0.762)
-					)
-					(stroke
-						(width 0.508)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "C_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 2.794)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 2.794)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:Fuse"
 			(pin_numbers
 				(hide yes)
@@ -1371,171 +731,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:Polyfuse"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "F"
-				(at -2.54 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Polyfuse"
-				(at 2.54 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 1.27 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "resettable fuse PTC PPTC polyfuse polyswitch"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "*polyfuse* *PTC*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Polyfuse_0_1"
-				(polyline
-					(pts
-						(xy -1.524 2.54) (xy -1.524 1.524) (xy 1.524 -1.524) (xy 1.524 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -0.762 2.54)
-					(end 0.762 -2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.54) (xy 0 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Polyfuse_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:R"
 			(pin_numbers
 				(hide yes)
@@ -1659,170 +854,6 @@
 					(at 0 -3.81 90)
 					(length 1.27)
 					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Switch:SW_Push"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "SW"
-				(at 1.27 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "SW_Push"
-				(at 0 -1.524 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Push button switch, generic, two pins"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "switch normally-open pushbutton push-button"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "SW_Push_0_1"
-				(circle
-					(center -2.032 0)
-					(radius 0.508)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 1.27) (xy 0 3.048)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.032 0)
-					(radius 0.508)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 1.27) (xy -2.54 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 0 180)
-					(length 2.54)
-					(name "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2639,481 +1670,604 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "05-IO: user button, status and alert LEDs, I2C header, spare header, LED voltmeter output."
+	(text "R508 keeps the switch off\nwhile IO38 floats at reset"
 		(exclude_from_sim no)
-		(at 25.4 22.86 0)
-		(effects
-			(font
-				(size 1.524 1.524)
-			)
-			(justify left top)
-		)
-		(uuid "2a5ec0eb-ce5b-40e8-9a59-0a976ee518a0")
-	)
-	(text "External wake button J504 (B2B-XH-A 2P) to +3V3 via R510 1k with R501 10k pull-down to GND keeps the DevKit firmware logic (digitalRead HIGH = pressed);\n1 BTN_PULL (+3V3 via R510 1k), 2 BTN_USER (GPIO5). GPIO5 is an RTC GPIO: ext1 wake-up from deep sleep works (SW501 replaced by J504 per rework 2026-10-18).\nLEDs: D501 (FYLS-0603GD, ~1.2 mA from GPIO40 via R502 1k), D502 (KT-0603R, ~1.4 mA from GPIO41 via R503 1k). No power-up glitch.\nI2C bus GPIO8 SDA / GPIO9 SCL: on-board 4.7k pull-ups R504/R505 kept for U301 ADS1115 (0x48); J501 and J502 removed per rework 2026-10-18."
-		(exclude_from_sim no)
-		(at 25.4 27.94 0)
+		(at 44.45 86.36 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left top)
+			(justify left bottom)
 		)
-		(uuid "643c8610-31c5-4850-b791-f96ce81316a0")
+		(uuid "05d99126-e4f7-58e9-a5f9-f3737799a007")
 	)
-	(text "Voltmeter output (simplified 2026-10-15; sense resistor 2026-10-15): 0.28 in LED voltmeter 0-100 V. Single P-MOS high-side switch Q501 Si2309CDS, source on VIN_PROT (after D101:\nreversed clips never reach the module). GAUGE_EN (GPIO38) high -> R509/R508 divider -> Q503 sinks 70-105 uA (R507 10k) -> R506 100k sets VGS 7-10.5 V (limited to VIN_PROT;\n>= 4 V at a 5.25 V battery). Off: R508 holds Q503 off at reset. J503: 1 V_GAUGE (module supply via F501 0466.250 + R511 4.7 ohm anti-surge), 2 GND, 3 GAUGE_SENSE.\nSENSE through 10 k from VBAT_FUSED; 2-wire modules use pins 1-2. R512 10k: 3-wire modules read the battery after F101 (no D101 drop); a short on the sense lead is limited to 3.1 mA (96 mW at 31 V).\nThe ADS1115 reading is the reference. Fault coordination: a short on pin 1 is limited by R511 + F501 + Q501; F501 opens in <= 0.2 s (>= 300 %) or 0.04-0.3 ms (adiabatic).\nR511 fault energy at 5.25 V is <= 12.2 J (2.45 W for <= 5 s), below its 13.2 J overload test point.\nFIRMWARE: never assert GAUGE_EN above 30.0 V (read the ADS1115 first; module limit 30 V).\nJ504 external button is fed through R510 1k: pressed level 3.0 V, and the GPIO5 power-up low glitch cannot short +3V3."
+	(text "Never switch on above 30 V: the firmware\nmust read the battery voltage first"
 		(exclude_from_sim no)
-		(at 25.4 241.3 0)
+		(at 27.94 96.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left top)
+			(justify left bottom)
 		)
-		(uuid "8addbffa-f70e-4d0a-b40f-c510d67e86a5")
+		(uuid "3ad96e3a-c5fc-5672-91e5-7e229817b78f")
+	)
+	(text "LED voltmeter, 4 to 30 V supply\n1 = supply, 2 = GND, 3 = sense\n2-wire modules use pins 1 and 2"
+		(exclude_from_sim no)
+		(at 203.2 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "41a5d30f-8bff-521e-b76f-7bffb8711bcb")
+	)
+	(text "LED VOLTMETER SWITCH"
+		(exclude_from_sim no)
+		(at 50.8 35.56 0)
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.32)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "5ff1ed99-c8b4-55f8-af69-4ba33a6d3f53")
+	)
+	(text "STATUS AND ALERT LEDS"
+		(exclude_from_sim no)
+		(at 121.92 119.38 0)
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.32)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "6f0ab7f7-6011-5f5e-a502-00bd09c28c70")
+	)
+	(text "EXTERNAL WAKE BUTTON"
+		(exclude_from_sim no)
+		(at 30.48 119.38 0)
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.32)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "ecf6b923-2499-5a17-890a-0a2299f69bb3")
+	)
+	(text "high = pressed,\ncan wake the MCU (RTC)"
+		(exclude_from_sim no)
+		(at 81.28 149.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f85b2c0b-1cc2-58d8-8629-1c243fca3ea2")
+	)
+	(text "I2C PULL-UPS"
+		(exclude_from_sim no)
+		(at 210.82 119.38 0)
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.32)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "fdb35379-6fdf-57de-900c-054e585ccbd3")
+	)
+	(junction
+		(at 218.44 132.08)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0aff381a-5126-59af-af00-7a236fda6835")
+	)
+	(junction
+		(at 78.74 76.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0d393287-6c4b-5c02-9206-dcb1556404f6")
+	)
+	(junction
+		(at 104.14 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1ce180cd-0521-51c6-aba4-9de1fa488540")
+	)
+	(junction
+		(at 88.9 50.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bc28f714-b3e6-52be-a409-65018a0c6529")
+	)
+	(junction
+		(at 71.12 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f117ac07-4763-5cb1-b081-62e6e2eb73c6")
 	)
 	(wire
 		(pts
-			(xy 130.81 81.28) (xy 133.35 81.28)
+			(xy 104.14 93.98) (xy 104.14 96.52)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "01a66769-806d-46c9-8283-ffa34a5cc647")
+		(uuid "0349ef82-54f2-5aa6-a676-5cd9e1981ced")
 	)
 	(wire
 		(pts
-			(xy 38.1 97.79) (xy 38.1 95.25)
+			(xy 96.52 76.2) (xy 78.74 76.2)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "06bffb7d-7005-4804-bc79-6d4fe584c989")
+		(uuid "0ce24a27-9a4a-50d8-8982-2ea36d92e70e")
 	)
 	(wire
 		(pts
-			(xy 63.5 88.9) (xy 63.5 81.28)
+			(xy 88.9 60.96) (xy 88.9 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "06dd8fbe-bc79-4731-a1fb-80bf4198cc8a")
+		(uuid "0f9eeb2f-e785-5f78-91ae-c087529e9c2b")
 	)
 	(wire
 		(pts
-			(xy 190.5 175.26) (xy 187.96 175.26)
+			(xy 180.34 152.4) (xy 180.34 154.94)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0c81498d-826c-4264-8e29-ff5a1240dc7a")
+		(uuid "16c0a93a-2b54-5d33-b69a-aaca1e8b21f5")
 	)
 	(wire
 		(pts
-			(xy 39.37 195.58) (xy 36.83 195.58)
+			(xy 88.9 50.8) (xy 99.06 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0cf3899d-22e1-42e3-a06c-cd31021c4eaa")
+		(uuid "17c93e0d-cde3-57a9-a68c-9d6834f3b368")
 	)
 	(wire
 		(pts
-			(xy 143.51 104.14) (xy 140.97 104.14)
+			(xy 71.12 142.24) (xy 83.82 142.24)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0d1174ec-6ee4-404c-9edb-2b466d60efd0")
+		(uuid "1ad4c8d1-cc96-5d96-9db7-77042fa76896")
 	)
 	(wire
 		(pts
-			(xy 55.88 224.79) (xy 55.88 227.33)
+			(xy 88.9 63.5) (xy 104.14 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1235a3a8-a94c-4198-a39a-e51b44cde034")
+		(uuid "23746ddd-56b3-530f-8beb-b31777d3cf99")
 	)
 	(wire
 		(pts
-			(xy 133.35 104.14) (xy 140.97 104.14)
+			(xy 68.58 50.8) (xy 88.9 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1a76acdc-270e-4220-9736-8e1c66167285")
+		(uuid "241b7bab-fa60-57b7-9bdc-b5ffce610aac")
 	)
 	(wire
 		(pts
-			(xy 198.12 72.39) (xy 198.12 69.85)
+			(xy 63.5 76.2) (xy 55.88 76.2)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1b753aae-a485-47d0-b99b-3e6b4fc5f5a7")
+		(uuid "250ccef7-295f-58fd-b1a0-b5d7de87d533")
 	)
 	(wire
 		(pts
-			(xy 190.5 172.72) (xy 187.96 172.72)
+			(xy 187.96 66.04) (xy 163.83 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "20b9ec1d-e5d5-451c-adea-b7dd0ea53e71")
+		(uuid "27242242-a87e-586d-b93a-4ef75b527b97")
 	)
 	(wire
 		(pts
-			(xy 130.81 104.14) (xy 133.35 104.14)
+			(xy 109.22 50.8) (xy 125.73 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "464cdfbf-dcea-4fa0-9af3-57b758cd2a98")
+		(uuid "2940aad7-aac1-51f8-9ad7-5a86cc07e9d7")
 	)
 	(wire
 		(pts
-			(xy 96.52 161.29) (xy 96.52 163.83)
+			(xy 218.44 132.08) (xy 218.44 129.54)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "46bcf19f-b20c-47f8-a774-547c611ae3df")
+		(uuid "314c8fe4-c26b-558d-8dce-c59c4d1d3951")
 	)
 	(wire
 		(pts
-			(xy 78.74 167.64) (xy 78.74 165.1)
+			(xy 218.44 132.08) (xy 218.44 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4cedd4fe-8f11-4592-89a6-5d4ae647a65a")
+		(uuid "399a600f-49de-510d-ae7c-4a46842ff343")
 	)
 	(wire
 		(pts
-			(xy 151.13 81.28) (xy 153.67 81.28)
+			(xy 71.12 152.4) (xy 71.12 154.94)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "58ae7f83-211f-4aa7-9be5-58c32969e15f")
+		(uuid "3a420890-e13b-585f-bfec-861dc8984ce5")
 	)
 	(wire
 		(pts
-			(xy 76.2 110.49) (xy 76.2 107.95)
+			(xy 135.89 152.4) (xy 140.97 152.4)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5f111c26-b3a5-4013-b175-73022213511f")
+		(uuid "4187322d-6e00-55af-b512-9c0eb43dc0a4")
 	)
 	(wire
 		(pts
-			(xy 158.75 172.72) (xy 161.29 172.72)
+			(xy 233.68 147.32) (xy 248.92 147.32)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5f6a5684-c6bc-4cec-b3b9-3465438a3460")
+		(uuid "419dae65-df00-5d8d-9565-c8c94e866eae")
 	)
 	(wire
 		(pts
-			(xy 96.52 153.67) (xy 96.52 151.13)
+			(xy 175.26 134.62) (xy 180.34 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "61faad3b-86d2-4cab-9d1c-296c6fafeeba")
+		(uuid "47b045a2-fdec-5257-8c9b-a89b6566b409")
 	)
 	(wire
 		(pts
-			(xy 78.74 177.8) (xy 78.74 180.34)
+			(xy 163.83 50.8) (xy 195.58 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "63914447-2e2d-4c6e-85b7-102e6cd2e836")
+		(uuid "4a9379f9-78b3-5d02-a360-498469cc4bc5")
 	)
 	(wire
 		(pts
-			(xy 143.51 81.28) (xy 140.97 81.28)
+			(xy 60.96 139.7) (xy 60.96 137.16)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6447287f-8b69-4a7d-a5f7-2a5a88cdcc21")
+		(uuid "4b50e121-09fa-5ddf-a613-7be130dcfd97")
 	)
 	(wire
 		(pts
-			(xy 71.12 172.72) (xy 68.58 172.72)
+			(xy 78.74 86.36) (xy 78.74 88.9)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6ee27b58-3a99-4223-82e0-999d4f165a1b")
+		(uuid "4c8a0736-881d-50d3-a10b-5ea9b1cfc713")
 	)
 	(wire
 		(pts
-			(xy 71.12 205.74) (xy 68.58 205.74)
+			(xy 148.59 152.4) (xy 167.64 152.4)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "73652bc1-a9f5-46ff-9ae1-481db140aab7")
+		(uuid "500c42d0-be3c-5d35-a4b5-f3de69f2c9ce")
 	)
 	(wire
 		(pts
-			(xy 76.2 118.11) (xy 76.2 120.65)
+			(xy 104.14 58.42) (xy 104.14 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "73aa25dd-8d17-42aa-804e-688338dbe614")
+		(uuid "5f545d36-b7ec-5493-8b66-0a4133d95c74")
 	)
 	(wire
 		(pts
-			(xy 151.13 172.72) (xy 148.59 172.72)
+			(xy 45.72 139.7) (xy 60.96 139.7)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "779ac5c1-6d04-457f-b005-5fd79b481cc7")
+		(uuid "7246629a-ca6f-5847-8c2c-ea211bdd12ed")
 	)
 	(wire
 		(pts
-			(xy 179.07 182.88) (xy 181.61 182.88)
+			(xy 195.58 55.88) (xy 187.96 55.88)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7fa21419-19a3-4691-96cf-f52cf51b365e")
+		(uuid "77b934a5-79bd-5add-bc71-624f2a0608bf")
 	)
 	(wire
 		(pts
-			(xy 171.45 182.88) (xy 168.91 182.88)
+			(xy 60.96 129.54) (xy 60.96 127)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "810d8121-0d9e-4374-93ad-56168e1500e5")
+		(uuid "97c77d10-4ac9-5871-8ec1-04c945224ca0")
 	)
 	(wire
 		(pts
-			(xy 123.19 81.28) (xy 120.65 81.28)
+			(xy 71.12 142.24) (xy 71.12 144.78)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "855631a0-5d17-464d-8551-50d382a4ba34")
+		(uuid "a1f33889-d5e8-51e7-a1af-ad638e3192d5")
 	)
 	(wire
 		(pts
-			(xy 78.74 229.87) (xy 78.74 232.41)
+			(xy 218.44 132.08) (xy 233.68 132.08)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "856c76f6-af7a-475d-8599-8f142859421a")
+		(uuid "a41f3ccd-7706-5490-b599-640cb4d91701")
 	)
 	(wire
 		(pts
-			(xy 208.28 80.01) (xy 208.28 82.55)
+			(xy 180.34 134.62) (xy 180.34 137.16)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "87583725-7528-4fdc-9be3-82dde54fb73d")
+		(uuid "b085895a-bbd8-5aa2-a5dd-e2489391b41b")
 	)
 	(wire
 		(pts
-			(xy 198.12 80.01) (xy 198.12 82.55)
+			(xy 104.14 81.28) (xy 104.14 83.82)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8bff07f5-0bd0-449d-a0bc-ecee29751d05")
+		(uuid "b2160797-80ef-5b28-88a9-fcbdaa27c5d0")
 	)
 	(wire
 		(pts
-			(xy 123.19 104.14) (xy 120.65 104.14)
+			(xy 78.74 76.2) (xy 78.74 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9aa791a4-4189-4c1d-8406-2187781b7e54")
+		(uuid "b76892ca-bb66-57f3-8263-8b2a6ed14d04")
 	)
 	(wire
 		(pts
-			(xy 133.35 81.28) (xy 140.97 81.28)
+			(xy 78.74 76.2) (xy 71.12 76.2)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9dfcf4c5-1979-41e3-86f0-6d51ca99934d")
+		(uuid "bc02f24f-637b-5b0c-adb5-c987aba87896")
 	)
 	(wire
 		(pts
-			(xy 151.13 104.14) (xy 153.67 104.14)
+			(xy 148.59 134.62) (xy 167.64 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ac63f24f-5e13-47c3-998c-f056e67a0a53")
+		(uuid "c85ab866-9498-55c2-afd6-3ef3872549af")
 	)
 	(wire
 		(pts
-			(xy 190.5 177.8) (xy 187.96 177.8)
+			(xy 233.68 132.08) (xy 233.68 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ae9f2a9d-5d06-4c13-a01c-2d9454ead7c3")
+		(uuid "d0e50106-e25a-5f76-9953-e0a73684f6aa")
 	)
 	(wire
 		(pts
-			(xy 78.74 222.25) (xy 78.74 219.71)
+			(xy 233.68 142.24) (xy 233.68 147.32)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b1e36b92-4b36-4753-a2a8-3da7fd87a93b")
+		(uuid "dd41b163-552a-5e9c-80a2-4dbf85c2e6fe")
 	)
 	(wire
 		(pts
-			(xy 78.74 200.66) (xy 78.74 198.12)
+			(xy 187.96 55.88) (xy 187.96 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b2a523d3-63af-4a8f-a5f4-322fa6dcf7bd")
+		(uuid "dd5d2c3c-bdc0-5fd6-9d77-272ada54eb26")
 	)
 	(wire
 		(pts
-			(xy 78.74 210.82) (xy 78.74 213.36)
+			(xy 156.21 66.04) (xy 146.05 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b56e45c1-4bf4-4fec-894a-8d4cc6511268")
+		(uuid "e3561205-e1fa-5d6c-92c6-833603135488")
 	)
 	(wire
 		(pts
-			(xy 38.1 105.41) (xy 38.1 107.95)
+			(xy 104.14 83.82) (xy 104.14 86.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "be4e4265-a8d0-4a40-bbf2-4378b087207f")
+		(uuid "e37c2561-0a29-5b85-8e12-efd6a06a3e8d")
 	)
 	(wire
 		(pts
-			(xy 46.99 195.58) (xy 49.53 195.58)
+			(xy 104.14 63.5) (xy 104.14 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c25c96c7-09a9-431f-be4c-84552eacb722")
+		(uuid "e390d735-a26d-534d-8955-c6a3e12979bc")
 	)
 	(wire
 		(pts
-			(xy 63.5 91.44) (xy 63.5 96.52)
+			(xy 135.89 134.62) (xy 140.97 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d8204bfb-0b42-4215-bd7d-ce01548e8258")
+		(uuid "e4e49ccc-b3fb-588b-bed8-d2273cf4e41f")
 	)
 	(wire
 		(pts
-			(xy 55.88 217.17) (xy 55.88 214.63)
+			(xy 218.44 149.86) (xy 248.92 149.86)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "dcc2b92b-d736-4ea5-8341-4092986d25ba")
+		(uuid "e5663634-deed-5b38-9f0e-9122f46a1385")
 	)
 	(wire
 		(pts
-			(xy 179.07 190.5) (xy 181.61 190.5)
+			(xy 195.58 53.34) (xy 193.04 53.34)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "df9b3881-27e6-44bf-ae96-8eed3b83a8cd")
+		(uuid "e8a1c64a-a922-5a36-b53e-b287244af1f6")
 	)
 	(wire
 		(pts
-			(xy 208.28 72.39) (xy 208.28 69.85)
+			(xy 88.9 50.8) (xy 88.9 53.34)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e7dacb2d-c867-4139-b43f-14cee3bb6401")
+		(uuid "ea5c2493-1a8a-5d5d-b0f2-f8ca9e06082f")
 	)
 	(wire
 		(pts
-			(xy 171.45 190.5) (xy 168.91 190.5)
+			(xy 45.72 142.24) (xy 71.12 142.24)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "fb67d150-f151-4ffc-8f4f-b531b81c46df")
+		(uuid "ee98e7d9-df46-5752-b94e-6ab8252f291c")
+	)
+	(wire
+		(pts
+			(xy 175.26 152.4) (xy 180.34 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f01f924c-e3d4-5903-b6d4-dd5f0acc82dd")
+	)
+	(wire
+		(pts
+			(xy 133.35 50.8) (xy 156.21 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3aed4a8-ca96-5516-9801-93d5102dc25c")
+	)
+	(wire
+		(pts
+			(xy 218.44 142.24) (xy 218.44 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f85a68bb-a636-5aa8-8bf4-0099b80be1e7")
 	)
 	(label "BTN_PULL"
-		(at 38.1 107.95 270)
+		(at 46.99 139.7 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "0b2e6a47-dbf7-4ebe-8100-6f01946ada56")
 	)
 	(label "GAUGE_FUSED"
-		(at 161.29 172.72 0)
+		(at 135.89 50.8 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3122,28 +2276,18 @@
 		)
 		(uuid "0b4e3080-21e7-43f5-b77b-ff7ad0d77a25")
 	)
-	(label "GAUGE_FUSED"
-		(at 168.91 182.88 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1f9fb87a-bfd5-4c92-bb09-fe6f9b863214")
-	)
 	(label "GAUGE_SENSE"
-		(at 187.96 177.8 180)
+		(at 166.37 66.04 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "29b60096-28ab-4408-8217-b4764665fda6")
 	)
 	(label "GAUGE_EMIT"
-		(at 78.74 213.36 0)
+		(at 104.14 83.82 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3153,17 +2297,17 @@
 		(uuid "2ad4571f-89bc-4e38-b67f-7b9c419bd5af")
 	)
 	(label "V_GAUGE"
-		(at 187.96 172.72 180)
+		(at 167.64 50.8 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "4bd49a99-af24-4c91-8d06-fdab028a5579")
 	)
 	(label "LED_STATUS_A"
-		(at 133.35 81.28 0)
+		(at 151.13 134.62 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3173,27 +2317,17 @@
 		(uuid "4f75fa54-2856-4c30-9498-a34d1796d2d2")
 	)
 	(label "GAUGE_BASE"
-		(at 68.58 205.74 180)
+		(at 80.01 76.2 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "55e79175-fc63-4cbd-9ec9-2b4ee41e9b7a")
 	)
-	(label "BTN_PULL"
-		(at 63.5 96.52 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "56120d55-f8b7-4cbf-887e-dcd5390a275e")
-	)
 	(label "GAUGE_SW"
-		(at 78.74 165.1 0)
+		(at 111.76 50.8 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3203,17 +2337,17 @@
 		(uuid "64c3adc8-b9e0-409e-bbda-5f1d0f25ce7e")
 	)
 	(label "GAUGE_GATE"
-		(at 68.58 172.72 180)
+		(at 90.17 63.5 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "7e081123-b552-4be2-84f9-361ef26bb371")
 	)
 	(label "LED_ALERT_A"
-		(at 133.35 104.14 0)
+		(at 151.13 152.4 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3222,100 +2356,20 @@
 		)
 		(uuid "87506806-b0fa-4db2-b3d6-5712161cf9cf")
 	)
-	(label "GAUGE_BASE"
-		(at 55.88 214.63 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "90aa7d5b-b93e-4e21-950f-3a07d16de3ad")
-	)
-	(label "GAUGE_SW"
-		(at 148.59 172.72 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "93bfef6d-a531-4ec2-9b5f-9840cf48fa1a")
-	)
-	(label "GAUGE_BASE"
-		(at 49.53 195.58 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "aae1729a-b41c-4d57-adcd-570ded9c34c0")
-	)
-	(label "GAUGE_EMIT"
-		(at 78.74 219.71 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "be1d6afb-2ffc-47aa-9872-552009f53509")
-	)
-	(label "GAUGE_GATE"
-		(at 96.52 163.83 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d2644135-1b92-419f-b082-9ee4dcafa58f")
-	)
-	(label "GAUGE_GATE"
-		(at 78.74 198.12 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d53ac1e8-6b1d-4fd0-8c06-a7b4a3020150")
-	)
-	(label "GAUGE_SENSE"
-		(at 181.61 190.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d65db958-83fe-450f-b0f6-8f0ea0fd1a73")
-	)
-	(label "V_GAUGE"
-		(at 181.61 182.88 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f2494e9e-e410-4e5c-bc4a-c58980b46d72")
-	)
 	(hierarchical_label "I2C_SCL"
 		(shape bidirectional)
-		(at 208.28 82.55 270)
+		(at 248.92 149.86 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "28aa433e-3e0c-4c99-9b73-104d3702b754")
 	)
 	(hierarchical_label "VIN_PROT"
 		(shape bidirectional)
-		(at 78.74 180.34 270)
+		(at 68.58 50.8 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3324,20 +2378,9 @@
 		)
 		(uuid "4120174d-3538-4f57-81be-1b5aee91b991")
 	)
-	(hierarchical_label "VIN_PROT"
-		(shape bidirectional)
-		(at 96.52 151.13 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "71709b6e-f169-451f-9818-9f08a2c1da8f")
-	)
 	(hierarchical_label "LED_STATUS"
 		(shape bidirectional)
-		(at 120.65 81.28 180)
+		(at 135.89 134.62 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3348,18 +2391,18 @@
 	)
 	(hierarchical_label "I2C_SDA"
 		(shape bidirectional)
-		(at 198.12 82.55 270)
+		(at 248.92 147.32 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "9d458885-b4c7-4fc9-bb00-0cfbb58dc0bd")
 	)
 	(hierarchical_label "BTN_USER"
 		(shape bidirectional)
-		(at 63.5 81.28 90)
+		(at 83.82 142.24 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3370,7 +2413,7 @@
 	)
 	(hierarchical_label "GAUGE_EN"
 		(shape bidirectional)
-		(at 36.83 195.58 180)
+		(at 55.88 76.2 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3379,20 +2422,9 @@
 		)
 		(uuid "d654a37a-ce74-44c3-a672-42a92e9575d1")
 	)
-	(hierarchical_label "BTN_USER"
-		(shape bidirectional)
-		(at 76.2 107.95 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e0ac2309-7cd0-4691-acff-63759dfc82f3")
-	)
 	(hierarchical_label "LED_ALERT"
 		(shape bidirectional)
-		(at 120.65 104.14 180)
+		(at 135.89 152.4 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3403,7 +2435,7 @@
 	)
 	(hierarchical_label "VBAT_FUSED"
 		(shape bidirectional)
-		(at 168.91 190.5 180)
+		(at 146.05 66.04 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3414,7 +2446,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 153.67 81.28 90)
+		(at 180.34 137.16 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3424,7 +2456,7 @@
 		(dnp no)
 		(uuid "0e26a2ad-8784-419b-bae7-7eae119ec14d")
 		(property "Reference" "#PWR0507"
-			(at 160.02 81.28 0)
+			(at 186.69 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3435,7 +2467,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 157.48 81.28 0)
+			(at 180.34 140.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3445,7 +2477,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 153.67 81.28 0)
+			(at 180.34 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3456,7 +2488,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 153.67 81.28 0)
+			(at 180.34 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3467,7 +2499,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 153.67 81.28 0)
+			(at 180.34 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3491,7 +2523,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 187.96 175.26 270)
+		(at 193.04 53.34 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3501,7 +2533,7 @@
 		(dnp no)
 		(uuid "1dc24161-d226-4af2-9bde-8d370dff8ed2")
 		(property "Reference" "#PWR0511"
-			(at 181.61 175.26 0)
+			(at 186.69 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3512,7 +2544,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 184.15 175.26 0)
+			(at 187.96 53.34 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3522,7 +2554,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 187.96 175.26 0)
+			(at 193.04 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3533,7 +2565,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 187.96 175.26 0)
+			(at 193.04 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3544,7 +2576,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 187.96 175.26 0)
+			(at 193.04 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3568,7 +2600,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 78.74 232.41 0)
+		(at 104.14 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3578,7 +2610,7 @@
 		(dnp no)
 		(uuid "20c56dbd-641c-4980-807c-eb1e1e72958d")
 		(property "Reference" "#PWR0505"
-			(at 78.74 238.76 0)
+			(at 104.14 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3589,7 +2621,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 78.74 236.22 0)
+			(at 104.14 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3599,7 +2631,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 78.74 232.41 0)
+			(at 104.14 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3610,7 +2642,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 78.74 232.41 0)
+			(at 104.14 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3621,7 +2653,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 78.74 232.41 0)
+			(at 104.14 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3645,7 +2677,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
-		(at 195.58 175.26 0)
+		(at 200.66 53.34 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3655,27 +2687,29 @@
 		(dnp no)
 		(uuid "21cdf017-4e20-4c71-8b73-7dc0fe2b6476")
 		(property "Reference" "J503"
-			(at 195.58 170.18 0)
+			(at 203.2 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "VOLTMETER"
-			(at 195.58 180.34 0)
+			(at 203.2 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
-			(at 195.58 175.26 0)
+			(at 200.66 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3686,7 +2720,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 195.58 175.26 0)
+			(at 200.66 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3697,7 +2731,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 195.58 175.26 0)
+			(at 200.66 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3708,7 +2742,7 @@
 			)
 		)
 		(property "MPN" "B3B-XH-A(LF)(SN)"
-			(at 195.58 175.26 0)
+			(at 200.66 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3719,7 +2753,7 @@
 			)
 		)
 		(property "Manufacturer" "JST"
-			(at 195.58 175.26 0)
+			(at 200.66 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3730,7 +2764,7 @@
 			)
 		)
 		(property "Note" "0.28 in LED voltmeter 0-100 V: 1 V_GAUGE (module supply, 4-30 V), 2 GND, 3 SENSE via R512 10k from VBAT_FUSED; 2-wire module: pins 1-2, pin 3 unused"
-			(at 195.58 175.26 0)
+			(at 200.66 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3741,7 +2775,7 @@
 			)
 		)
 		(property "UA_Source" "IMRAD in stock 2026-10-25, 4.82 UAH"
-			(at 195.58 175.26 0)
+			(at 200.66 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3771,7 +2805,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 38.1 95.25 0)
+		(at 60.96 127 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3781,7 +2815,7 @@
 		(dnp no)
 		(uuid "250f70c1-4b0c-4f6b-8e1e-3a918244660d")
 		(property "Reference" "#PWR0501"
-			(at 38.1 99.06 0)
+			(at 60.96 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3792,7 +2826,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 38.1 91.694 0)
+			(at 60.96 123.444 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3802,7 +2836,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 38.1 95.25 0)
+			(at 60.96 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3813,7 +2847,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 38.1 95.25 0)
+			(at 60.96 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3824,7 +2858,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 38.1 95.25 0)
+			(at 60.96 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3848,7 +2882,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 198.12 69.85 0)
+		(at 218.44 129.54 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3858,7 +2892,7 @@
 		(dnp no)
 		(uuid "3992d502-2c36-4c29-9c4a-1685981c703c")
 		(property "Reference" "#PWR0502"
-			(at 198.12 73.66 0)
+			(at 218.44 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3869,7 +2903,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 198.12 66.294 0)
+			(at 218.44 125.984 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3879,7 +2913,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 198.12 69.85 0)
+			(at 218.44 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3890,7 +2924,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 198.12 69.85 0)
+			(at 218.44 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3901,7 +2935,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 198.12 69.85 0)
+			(at 218.44 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3925,7 +2959,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 43.18 195.58 90)
+		(at 67.31 76.2 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3935,7 +2969,7 @@
 		(dnp no)
 		(uuid "3c0edaea-ed59-42d6-a954-d800711c3bfa")
 		(property "Reference" "R509"
-			(at 43.18 193.548 90)
+			(at 67.31 71.12 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3945,7 +2979,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 43.18 195.58 90)
+			(at 67.31 73.406 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3955,7 +2989,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 43.18 195.58 0)
+			(at 67.31 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3966,7 +3000,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 43.18 195.58 0)
+			(at 67.31 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3977,7 +3011,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 43.18 195.58 0)
+			(at 67.31 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3988,7 +3022,7 @@
 			)
 		)
 		(property "MPN" "AC0603FR-07100KL"
-			(at 43.18 195.58 0)
+			(at 67.31 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3999,7 +3033,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 43.18 195.58 0)
+			(at 67.31 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4010,7 +3044,7 @@
 			)
 		)
 		(property "Note" "base resistor GPIO38 -> Q503, 1:2 divider with R508"
-			(at 43.18 195.58 0)
+			(at 67.31 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4021,7 +3055,7 @@
 			)
 		)
 		(property "UA_Source" "IMRAD in stock 2026-10-25, 18.08 UAH per 100"
-			(at 43.18 195.58 0)
+			(at 67.31 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4048,7 +3082,7 @@
 	)
 	(symbol
 		(lib_id "Device:Fuse")
-		(at 154.94 172.72 90)
+		(at 129.54 50.8 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4058,7 +3092,7 @@
 		(dnp no)
 		(uuid "4234ae0c-674d-43d7-a259-c0241b11e5ad")
 		(property "Reference" "F501"
-			(at 154.94 175.26 90)
+			(at 129.54 45.72 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4068,7 +3102,7 @@
 			)
 		)
 		(property "Value" "0.25A 125V"
-			(at 154.94 170.18 90)
+			(at 129.54 48.006 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4078,7 +3112,7 @@
 			)
 		)
 		(property "Footprint" "Fuse:Fuse_1206_3216Metric"
-			(at 154.94 172.72 0)
+			(at 129.54 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4089,7 +3123,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 172.72 0)
+			(at 129.54 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4100,7 +3134,7 @@
 			)
 		)
 		(property "Description" "Fast thin-film fuse 0.25 A 125 V, 1206"
-			(at 154.94 172.72 0)
+			(at 129.54 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4111,7 +3145,7 @@
 			)
 		)
 		(property "MPN" "0466.250NRHF"
-			(at 154.94 172.72 0)
+			(at 129.54 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4122,7 +3156,7 @@
 			)
 		)
 		(property "Manufacturer" "Littelfuse"
-			(at 154.94 172.72 0)
+			(at 129.54 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4133,7 +3167,7 @@
 			)
 		)
 		(property "Note" "gauge fault fuse: cold 0.710 ohm, melting I2t 0.0010 A2s, 300 % <= 0.2 s, 200 % <= 5 s (Littelfuse 466 Rev. 12/19/13)"
-			(at 154.94 172.72 0)
+			(at 129.54 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4144,7 +3178,7 @@
 			)
 		)
 		(property "UA_Source" "not at IMRAD (0466.250NR out of stock, 0451.250MRL on order); Digi-Key via VD MAIS 5812 pcs, 3 weeks, 71.59 UAH (2026-10-25)"
-			(at 154.94 172.72 0)
+			(at 129.54 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4171,7 +3205,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 96.52 157.48 0)
+		(at 88.9 57.15 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4181,27 +3215,29 @@
 		(dnp no)
 		(uuid "44d68ef4-1737-4a7b-be83-d8118d827d1e")
 		(property "Reference" "R506"
-			(at 98.552 157.48 90)
+			(at 91.44 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "100k"
-			(at 96.52 157.48 90)
+			(at 91.44 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 96.52 157.48 0)
+			(at 88.9 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4212,7 +3248,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 96.52 157.48 0)
+			(at 88.9 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4223,7 +3259,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 96.52 157.48 0)
+			(at 88.9 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4234,7 +3270,7 @@
 			)
 		)
 		(property "MPN" "AC0603FR-07100KL"
-			(at 96.52 157.48 0)
+			(at 88.9 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4245,7 +3281,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 96.52 157.48 0)
+			(at 88.9 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4256,7 +3292,7 @@
 			)
 		)
 		(property "Note" "gate to source (VIN_PROT): VGS = 100k x 70-105 uA = 7-10.5 V, limited to VIN_PROT at a low battery"
-			(at 96.52 157.48 0)
+			(at 88.9 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4267,7 +3303,7 @@
 			)
 		)
 		(property "UA_Source" "IMRAD in stock 2026-10-25, 18.08 UAH per 100"
-			(at 96.52 157.48 0)
+			(at 88.9 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4294,7 +3330,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 76.2 114.3 0)
+		(at 71.12 148.59 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4304,27 +3340,29 @@
 		(dnp no)
 		(uuid "4c6ccd06-f32e-40f6-b729-5e9f3fc6f952")
 		(property "Reference" "R501"
-			(at 78.232 114.3 90)
+			(at 73.66 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "10k"
-			(at 76.2 114.3 90)
+			(at 73.66 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 76.2 114.3 0)
+			(at 71.12 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4335,7 +3373,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 76.2 114.3 0)
+			(at 71.12 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4346,7 +3384,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 76.2 114.3 0)
+			(at 71.12 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4357,7 +3395,7 @@
 			)
 		)
 		(property "MPN" "0603SAF1002T5E"
-			(at 76.2 114.3 0)
+			(at 71.12 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4368,7 +3406,7 @@
 			)
 		)
 		(property "Manufacturer" "Royal Ohm"
-			(at 76.2 114.3 0)
+			(at 71.12 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4379,7 +3417,7 @@
 			)
 		)
 		(property "Note" "pull-down replaces the DevKit external pull-down on GPIO34; GPIO5 has no pull at reset"
-			(at 76.2 114.3 0)
+			(at 71.12 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4390,7 +3428,7 @@
 			)
 		)
 		(property "UA_Source" "IMRAD in stock 2026-10-25, 14.04 UAH per 100"
-			(at 76.2 114.3 0)
+			(at 71.12 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4417,7 +3455,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 208.28 76.2 0)
+		(at 218.44 138.43 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4427,27 +3465,29 @@
 		(dnp no)
 		(uuid "4e124667-4b78-4f4f-84b2-d858955e6a75")
 		(property "Reference" "R505"
-			(at 210.312 76.2 90)
+			(at 220.98 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "4.7k"
-			(at 208.28 76.2 90)
+			(at 220.98 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 208.28 76.2 0)
+			(at 218.44 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4458,7 +3498,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 208.28 76.2 0)
+			(at 218.44 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4469,7 +3509,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 208.28 76.2 0)
+			(at 218.44 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4480,7 +3520,7 @@
 			)
 		)
 		(property "MPN" "0603SAF4701T5E"
-			(at 208.28 76.2 0)
+			(at 218.44 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4491,7 +3531,7 @@
 			)
 		)
 		(property "Manufacturer" "Royal Ohm"
-			(at 208.28 76.2 0)
+			(at 218.44 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4502,7 +3542,7 @@
 			)
 		)
 		(property "Note" "I2C SCL pull-up"
-			(at 208.28 76.2 0)
+			(at 218.44 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4513,7 +3553,7 @@
 			)
 		)
 		(property "UA_Source" "IMRAD in stock 2026-10-25, 15.17 UAH per 100 (listed as SMD0603-4K7-1%)"
-			(at 208.28 76.2 0)
+			(at 218.44 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4540,7 +3580,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 175.26 182.88 90)
+		(at 160.02 50.8 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4550,7 +3590,7 @@
 		(dnp no)
 		(uuid "5f6fb1a2-5632-4793-ae09-33d12684b498")
 		(property "Reference" "R511"
-			(at 175.26 180.848 90)
+			(at 160.02 45.72 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4560,7 +3600,7 @@
 			)
 		)
 		(property "Value" "4.7 2512 1W"
-			(at 175.26 182.88 90)
+			(at 160.02 48.006 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4570,7 +3610,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
-			(at 175.26 182.88 0)
+			(at 160.02 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4581,7 +3621,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 175.26 182.88 0)
+			(at 160.02 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4592,7 +3632,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 175.26 182.88 0)
+			(at 160.02 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4603,7 +3643,7 @@
 			)
 		)
 		(property "MPN" "RC2512JK-074R7L"
-			(at 175.26 182.88 0)
+			(at 160.02 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4614,7 +3654,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 175.26 182.88 0)
+			(at 160.02 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4625,7 +3665,7 @@
 			)
 		)
 		(property "Note" "gauge short-circuit limiter: 2512 1 W thick film (2026-10-25 IMRAD-stock change, was Panasonic ERJ-P08J4R7V 1206 anti-surge 2.64 W / 5 s): short-time overload 2.5 x rated voltage for 5 s (Yageo RC2512, IEC 60115-1 4.13) = 5.42 V, 6.25 W, 31 J; partial-short case 1.8 W for <= 5 s = 8.9 J; dead short <= 0.78 J; ROHM ESR18 rejected: overload test 2.5 x Vr for 2 s only"
-			(at 175.26 182.88 0)
+			(at 160.02 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4636,7 +3676,7 @@
 			)
 		)
 		(property "UA_Source" "IMRAD in stock 2026-10-25, 1.58 UAH"
-			(at 175.26 182.88 0)
+			(at 160.02 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4663,7 +3703,7 @@
 	)
 	(symbol
 		(lib_id "Transistor_BJT:MMBT5551L")
-		(at 76.2 205.74 0)
+		(at 101.6 76.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4673,7 +3713,7 @@
 		(dnp no)
 		(uuid "66fa2683-ed65-4634-b37e-e8aca91d3ecd")
 		(property "Reference" "Q503"
-			(at 81.28 203.835 0)
+			(at 106.68 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4684,7 +3724,7 @@
 			)
 		)
 		(property "Value" "MMBT5551"
-			(at 81.28 205.74 0)
+			(at 106.68 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4695,7 +3735,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 76.2 205.74 0)
+			(at 101.6 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4706,7 +3746,7 @@
 			)
 		)
 		(property "Datasheet" "www.onsemi.com/pub/Collateral/MMBT5550LT1-D.PDF"
-			(at 76.2 205.74 0)
+			(at 101.6 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4717,7 +3757,7 @@
 			)
 		)
 		(property "Description" "0.6A Ic, 160V Vce, NPN Transistor, SOT-23"
-			(at 76.2 205.74 0)
+			(at 101.6 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4728,7 +3768,7 @@
 			)
 		)
 		(property "MPN" "MMBT5551LT1G"
-			(at 76.2 205.74 0)
+			(at 101.6 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4739,7 +3779,7 @@
 			)
 		)
 		(property "Manufacturer" "onsemi"
-			(at 76.2 205.74 0)
+			(at 101.6 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4750,7 +3790,7 @@
 			)
 		)
 		(property "Note" "160 V NPN current sink for the gauge switch gate"
-			(at 76.2 205.74 0)
+			(at 101.6 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4761,7 +3801,7 @@
 			)
 		)
 		(property "UA_Source" "IMRAD in stock 2026-10-25, 1.72 UAH; VD MAIS"
-			(at 76.2 205.74 0)
+			(at 101.6 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4791,7 +3831,8 @@
 	)
 	(symbol
 		(lib_id "Transistor_FET:Q_PMOS_GSD")
-		(at 76.2 172.72 0)
+		(at 104.14 53.34 270)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4801,29 +3842,27 @@
 		(dnp no)
 		(uuid "69f4f64c-c987-4cee-a6ad-0f6194f3e6b0")
 		(property "Reference" "Q501"
-			(at 81.28 170.815 0)
+			(at 104.14 44.45 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "SI2309CDS"
-			(at 81.28 172.72 0)
+			(at 104.14 46.736 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 76.2 172.72 0)
+			(at 104.14 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4834,7 +3873,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 76.2 172.72 0)
+			(at 104.14 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4845,7 +3884,7 @@
 			)
 		)
 		(property "Description" "P-MOSFET transistor, gate/source/drain"
-			(at 76.2 172.72 0)
+			(at 104.14 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4856,7 +3895,7 @@
 			)
 		)
 		(property "MPN" "SI2309CDS-T1-GE3"
-			(at 76.2 172.72 0)
+			(at 104.14 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4867,7 +3906,7 @@
 			)
 		)
 		(property "Manufacturer" "Vishay Siliconix"
-			(at 76.2 172.72 0)
+			(at 104.14 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4878,7 +3917,7 @@
 			)
 		)
 		(property "Note" "gauge high-side switch (single P-MOS): source on VIN_PROT (after D101, reverse-safe), drain to GAUGE_SW; -60 V, VGS(th) -1..-3 V; pulsed ID -8 A (10 us)"
-			(at 76.2 172.72 0)
+			(at 104.14 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4889,7 +3928,7 @@
 			)
 		)
 		(property "UA_Source" "IMRAD in stock 2026-10-25, 57.12 UAH; VD MAIS SI2309CDS-T1-E3"
-			(at 76.2 172.72 0)
+			(at 104.14 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4919,7 +3958,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 147.32 104.14 180)
+		(at 171.45 152.4 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4929,7 +3968,7 @@
 		(dnp no)
 		(uuid "9438d280-8a6a-4011-9f5f-94323bf33ddf")
 		(property "Reference" "D502"
-			(at 147.32 106.68 0)
+			(at 171.45 155.829 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4939,7 +3978,7 @@
 			)
 		)
 		(property "Value" "RED"
-			(at 147.32 101.6 0)
+			(at 171.45 158.115 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4949,7 +3988,7 @@
 			)
 		)
 		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
-			(at 147.32 104.14 0)
+			(at 171.45 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4960,7 +3999,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 147.32 104.14 0)
+			(at 171.45 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4971,7 +4010,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 147.32 104.14 0)
+			(at 171.45 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4982,7 +4021,7 @@
 			)
 		)
 		(property "MPN" "KP-1608SURCK"
-			(at 147.32 104.14 0)
+			(at 171.45 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4993,7 +4032,7 @@
 			)
 		)
 		(property "Manufacturer" "Kingbright"
-			(at 147.32 104.14 0)
+			(at 171.45 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5004,7 +4043,7 @@
 			)
 		)
 		(property "Note" "ALERT (GPIO41): battery critical; 630 nm, VF 1.95 V typ / 2.5 V max (Kingbright KP-1608SURCK, 2026-10-25, was Hubei KENTO KT-0603R)"
-			(at 147.32 104.14 0)
+			(at 171.45 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5015,7 +4054,7 @@
 			)
 		)
 		(property "UA_Source" "IMRAD in stock 2026-10-25, 4.96 UAH"
-			(at 147.32 104.14 0)
+			(at 171.45 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5042,7 +4081,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 147.32 81.28 180)
+		(at 171.45 134.62 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5052,7 +4091,7 @@
 		(dnp no)
 		(uuid "a2a58b46-b773-4f85-9b01-7495563be146")
 		(property "Reference" "D501"
-			(at 147.32 83.82 0)
+			(at 171.45 138.049 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5062,7 +4101,7 @@
 			)
 		)
 		(property "Value" "GREEN"
-			(at 147.32 78.74 0)
+			(at 171.45 140.335 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5072,7 +4111,7 @@
 			)
 		)
 		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
-			(at 147.32 81.28 0)
+			(at 171.45 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5083,7 +4122,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 147.32 81.28 0)
+			(at 171.45 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5094,7 +4133,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 147.32 81.28 0)
+			(at 171.45 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5105,7 +4144,7 @@
 			)
 		)
 		(property "MPN" "LTST-C191KGKT"
-			(at 147.32 81.28 0)
+			(at 171.45 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5116,7 +4155,7 @@
 			)
 		)
 		(property "Manufacturer" "Lite-On"
-			(at 147.32 81.28 0)
+			(at 171.45 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5127,7 +4166,7 @@
 			)
 		)
 		(property "Note" "STATUS (GPIO40): Wi-Fi/report state; yellow-green 571 nm, VF 2.0 V typ / 2.4 V max at 20 mA (Lite-On LTST-C191KGKT, 2026-10-25, was Foryard FYLS-0603GD): about 1.3 mA from GPIO40 via R502 1k; 3 V emerald-green LEDs stay dim or dark"
-			(at 147.32 81.28 0)
+			(at 171.45 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5138,7 +4177,7 @@
 			)
 		)
 		(property "UA_Source" "IMRAD in stock 2026-10-25, 1.84 UAH"
-			(at 147.32 81.28 0)
+			(at 171.45 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5165,7 +4204,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 127 104.14 90)
+		(at 144.78 152.4 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5175,7 +4214,7 @@
 		(dnp no)
 		(uuid "a908133f-1ddd-4c2d-88d2-193e5b46bdc7")
 		(property "Reference" "R503"
-			(at 127 102.108 90)
+			(at 144.78 147.32 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5185,7 +4224,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 127 104.14 90)
+			(at 144.78 149.606 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5195,7 +4234,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 127 104.14 0)
+			(at 144.78 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5206,7 +4245,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 127 104.14 0)
+			(at 144.78 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5217,7 +4256,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 127 104.14 0)
+			(at 144.78 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5228,7 +4267,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-071KL"
-			(at 127 104.14 0)
+			(at 144.78 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5239,7 +4278,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 127 104.14 0)
+			(at 144.78 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5250,7 +4289,7 @@
 			)
 		)
 		(property "UA_Source" "IMRAD in stock 2026-10-25, 13.75 UAH per 100"
-			(at 127 104.14 0)
+			(at 144.78 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5277,7 +4316,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 127 81.28 90)
+		(at 144.78 134.62 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5287,7 +4326,7 @@
 		(dnp no)
 		(uuid "acd6c0cf-7ce5-4591-af58-0c3b04fc850d")
 		(property "Reference" "R502"
-			(at 127 79.248 90)
+			(at 144.78 129.54 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5297,7 +4336,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 127 81.28 90)
+			(at 144.78 131.826 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5307,7 +4346,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 127 81.28 0)
+			(at 144.78 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5318,7 +4357,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 127 81.28 0)
+			(at 144.78 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5329,7 +4368,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 127 81.28 0)
+			(at 144.78 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5340,7 +4379,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-071KL"
-			(at 127 81.28 0)
+			(at 144.78 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5351,7 +4390,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 127 81.28 0)
+			(at 144.78 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5362,7 +4401,7 @@
 			)
 		)
 		(property "UA_Source" "IMRAD in stock 2026-10-25, 13.75 UAH per 100"
-			(at 127 81.28 0)
+			(at 144.78 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5388,85 +4427,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 208.28 69.85 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b3a2d640-8644-4a5c-8c67-131bd1295c87")
-		(property "Reference" "#PWR0503"
-			(at 208.28 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 208.28 66.294 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 208.28 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 208.28 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 208.28 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c57e14de-76ca-443c-9864-d44d09581370")
-		)
-		(instances
-			(project "battery-monitor-rev-a"
-				(path "/b360fe26-3fda-4aa8-bae7-86b994bfee8d/9205d872-10ac-43df-8cd9-b151f1cf68ff"
-					(reference "#PWR0503")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
-		(at 76.2 120.65 0)
+		(at 71.12 154.94 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5476,7 +4438,7 @@
 		(dnp no)
 		(uuid "bac90eff-0751-479b-8c35-8448b4680f95")
 		(property "Reference" "#PWR0506"
-			(at 76.2 127 0)
+			(at 71.12 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5487,7 +4449,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 76.2 124.46 0)
+			(at 71.12 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5497,7 +4459,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 76.2 120.65 0)
+			(at 71.12 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5508,7 +4470,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 76.2 120.65 0)
+			(at 71.12 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5519,7 +4481,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 76.2 120.65 0)
+			(at 71.12 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5543,7 +4505,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 55.88 227.33 0)
+		(at 78.74 88.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5553,7 +4515,7 @@
 		(dnp no)
 		(uuid "bb30bdd5-051b-4805-b53e-d8c9b51f6746")
 		(property "Reference" "#PWR0510"
-			(at 55.88 233.68 0)
+			(at 78.74 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5564,7 +4526,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 55.88 231.14 0)
+			(at 78.74 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5574,7 +4536,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 55.88 227.33 0)
+			(at 78.74 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5585,7 +4547,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 55.88 227.33 0)
+			(at 78.74 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5596,7 +4558,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 55.88 227.33 0)
+			(at 78.74 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5620,7 +4582,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_01x02_Pin")
-		(at 68.58 91.44 180)
+		(at 40.64 139.7 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5630,27 +4592,29 @@
 		(dnp no)
 		(uuid "d8b37480-1c00-48b2-a1e0-73b9f2f2daa9")
 		(property "Reference" "J504"
-			(at 68.58 93.98 0)
+			(at 38.1 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "BTN_EXT"
-			(at 68.58 86.36 0)
+			(at 38.1 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
-			(at 68.58 91.44 0)
+			(at 40.64 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5661,7 +4625,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 91.44 0)
+			(at 40.64 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5672,7 +4636,7 @@
 			)
 		)
 		(property "Description" "External wake button connector, JST XH 2P vertical"
-			(at 68.58 91.44 0)
+			(at 40.64 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5683,7 +4647,7 @@
 			)
 		)
 		(property "MPN" "B2B-XH-A(LF)(SN)"
-			(at 68.58 91.44 0)
+			(at 40.64 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5694,7 +4658,7 @@
 			)
 		)
 		(property "Manufacturer" "JST"
-			(at 68.58 91.44 0)
+			(at 40.64 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5705,7 +4669,7 @@
 			)
 		)
 		(property "Population" "Populated"
-			(at 68.58 91.44 0)
+			(at 40.64 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5716,7 +4680,7 @@
 			)
 		)
 		(property "Note" "External wake button (active high): 1 BTN_PULL (+3V3 via R510 1k), 2 BTN_USER (GPIO5, R501 10k pull-down to GND)"
-			(at 68.58 91.44 0)
+			(at 40.64 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5727,7 +4691,7 @@
 			)
 		)
 		(property "UA_Source" "IMRAD in stock 2026-10-25, 3.72 UAH"
-			(at 68.58 91.44 0)
+			(at 40.64 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5754,7 +4718,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 153.67 104.14 90)
+		(at 180.34 154.94 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5764,7 +4728,7 @@
 		(dnp no)
 		(uuid "db16b568-8196-4d24-9363-49086955f80b")
 		(property "Reference" "#PWR0508"
-			(at 160.02 104.14 0)
+			(at 186.69 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5775,7 +4739,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 157.48 104.14 0)
+			(at 180.34 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5785,7 +4749,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 153.67 104.14 0)
+			(at 180.34 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5796,7 +4760,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 153.67 104.14 0)
+			(at 180.34 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5807,7 +4771,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 153.67 104.14 0)
+			(at 180.34 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5831,7 +4795,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 78.74 226.06 0)
+		(at 104.14 90.17 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5841,27 +4805,29 @@
 		(dnp no)
 		(uuid "eee3c477-f9e7-46f9-828a-1c93def9d9a6")
 		(property "Reference" "R507"
-			(at 80.772 226.06 90)
+			(at 106.68 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "10k"
-			(at 78.74 226.06 90)
+			(at 106.68 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 78.74 226.06 0)
+			(at 104.14 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5872,7 +4838,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 78.74 226.06 0)
+			(at 104.14 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5883,7 +4849,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 78.74 226.06 0)
+			(at 104.14 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5894,7 +4860,7 @@
 			)
 		)
 		(property "MPN" "0603SAF1002T5E"
-			(at 78.74 226.06 0)
+			(at 104.14 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5905,7 +4871,7 @@
 			)
 		)
 		(property "Manufacturer" "Royal Ohm"
-			(at 78.74 226.06 0)
+			(at 104.14 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5916,7 +4882,7 @@
 			)
 		)
 		(property "Note" "emitter: Ic = 70-105 uA"
-			(at 78.74 226.06 0)
+			(at 104.14 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5927,7 +4893,7 @@
 			)
 		)
 		(property "UA_Source" "IMRAD in stock 2026-10-25, 14.04 UAH per 100"
-			(at 78.74 226.06 0)
+			(at 104.14 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5954,7 +4920,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 38.1 101.6 0)
+		(at 60.96 133.35 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5964,27 +4930,29 @@
 		(dnp no)
 		(uuid "f141cef7-e82c-4bcc-ba88-64b4b8a62e28")
 		(property "Reference" "R510"
-			(at 40.132 101.6 90)
+			(at 63.5 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "1k"
-			(at 38.1 101.6 90)
+			(at 63.5 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 38.1 101.6 0)
+			(at 60.96 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5995,7 +4963,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 38.1 101.6 0)
+			(at 60.96 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6006,7 +4974,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 38.1 101.6 0)
+			(at 60.96 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6017,7 +4985,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-071KL"
-			(at 38.1 101.6 0)
+			(at 60.96 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6028,7 +4996,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 38.1 101.6 0)
+			(at 60.96 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6039,7 +5007,7 @@
 			)
 		)
 		(property "Note" "button supply: pressed level 3.0 V (10k/11k), limits current to 3.3 mA when GPIO5 is driven low (power-up glitch)"
-			(at 38.1 101.6 0)
+			(at 60.96 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6050,7 +5018,7 @@
 			)
 		)
 		(property "UA_Source" "IMRAD in stock 2026-10-25, 13.75 UAH per 100"
-			(at 38.1 101.6 0)
+			(at 60.96 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6077,7 +5045,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 198.12 76.2 0)
+		(at 233.68 138.43 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6087,27 +5055,29 @@
 		(dnp no)
 		(uuid "f5d84df7-271a-4cd4-ab69-0939dc80e390")
 		(property "Reference" "R504"
-			(at 200.152 76.2 90)
+			(at 236.22 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "4.7k"
-			(at 198.12 76.2 90)
+			(at 236.22 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 198.12 76.2 0)
+			(at 233.68 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6118,7 +5088,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 198.12 76.2 0)
+			(at 233.68 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6129,7 +5099,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 198.12 76.2 0)
+			(at 233.68 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6140,7 +5110,7 @@
 			)
 		)
 		(property "MPN" "0603SAF4701T5E"
-			(at 198.12 76.2 0)
+			(at 233.68 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6151,7 +5121,7 @@
 			)
 		)
 		(property "Manufacturer" "Royal Ohm"
-			(at 198.12 76.2 0)
+			(at 233.68 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6162,7 +5132,7 @@
 			)
 		)
 		(property "Note" "I2C SDA pull-up"
-			(at 198.12 76.2 0)
+			(at 233.68 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6173,7 +5143,7 @@
 			)
 		)
 		(property "UA_Source" "IMRAD in stock 2026-10-25, 15.17 UAH per 100 (listed as SMD0603-4K7-1%)"
-			(at 198.12 76.2 0)
+			(at 233.68 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6200,7 +5170,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 175.26 190.5 90)
+		(at 160.02 66.04 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6210,7 +5180,7 @@
 		(dnp no)
 		(uuid "f928a33c-208e-41bc-be37-4a7541e3a693")
 		(property "Reference" "R512"
-			(at 175.26 188.468 90)
+			(at 160.02 60.96 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6220,7 +5190,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 175.26 190.5 90)
+			(at 160.02 63.246 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6230,7 +5200,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 175.26 190.5 0)
+			(at 160.02 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6241,7 +5211,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 175.26 190.5 0)
+			(at 160.02 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6252,7 +5222,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 175.26 190.5 0)
+			(at 160.02 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6263,7 +5233,7 @@
 			)
 		)
 		(property "MPN" "1206S4F1002T5E"
-			(at 175.26 190.5 0)
+			(at 160.02 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6274,7 +5244,7 @@
 			)
 		)
 		(property "Manufacturer" "Royal Ohm"
-			(at 175.26 190.5 0)
+			(at 160.02 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6285,7 +5255,7 @@
 			)
 		)
 		(property "Note" "voltmeter SENSE (J503 pin 3) from VBAT_FUSED: module reads the battery without the D101 drop; limits a sense-lead short to 3.1 mA (96 mW at 31 V; 1206 0.25 W)"
-			(at 175.26 190.5 0)
+			(at 160.02 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6296,7 +5266,7 @@
 			)
 		)
 		(property "UA_Source" "IMRAD in stock 2026-10-25, 28.08 UAH per 100; Yageo RC1206FR-0710KL second source"
-			(at 175.26 190.5 0)
+			(at 160.02 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6323,7 +5293,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 55.88 220.98 0)
+		(at 78.74 82.55 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6333,27 +5303,29 @@
 		(dnp no)
 		(uuid "fe7917ed-df06-4987-9b97-c5265e9e1617")
 		(property "Reference" "R508"
-			(at 57.912 220.98 90)
+			(at 81.28 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "100k"
-			(at 55.88 220.98 90)
+			(at 81.28 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 55.88 220.98 0)
+			(at 78.74 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6364,7 +5336,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 55.88 220.98 0)
+			(at 78.74 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6375,7 +5347,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 55.88 220.98 0)
+			(at 78.74 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6386,7 +5358,7 @@
 			)
 		)
 		(property "MPN" "AC0603FR-07100KL"
-			(at 55.88 220.98 0)
+			(at 78.74 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6397,7 +5369,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 55.88 220.98 0)
+			(at 78.74 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6408,7 +5380,7 @@
 			)
 		)
 		(property "Note" "base pull-down: gauge off while GPIO38 floats at reset/boot"
-			(at 55.88 220.98 0)
+			(at 78.74 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6419,7 +5391,7 @@
 			)
 		)
 		(property "UA_Source" "IMRAD in stock 2026-10-25, 18.08 UAH per 100"
-			(at 55.88 220.98 0)
+			(at 78.74 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

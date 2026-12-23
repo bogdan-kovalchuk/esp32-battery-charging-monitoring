@@ -1,4 +1,4 @@
-# Board <N> – owner measurements, <YYYY-MM-DD>
+# Board <N> – bench measurements, <YYYY-MM-DD>
 
 Copy this file to `results/board<N>/<YYYYMMDD>/measurements.md` and fill it while following `plan/PROCEDURE.md`.
 Verdict: `PASS` / `FAIL` / `INFO` / `not done`.

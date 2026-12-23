@@ -3,14 +3,14 @@
 **Target hardware:** `battery-monitor rev-a`, hand-assembled board (`battery-monitor-rev-a.kicad_pcb`, 4L 62 x 50 mm, 62 BOM refs, all top-side)
 **MCU module:** `U201` ESP32-S3-WROOM-1-N16R8 (16 MB Quad SPI flash, 8 MB Octal SPI PSRAM – PSRAM **not** initialised per F1)
 **ADC:** `U301` TI ADS1115IDGSR (16-bit I2C ADC at `0x48`, `ADDR = GND`, `AIN0` = `VBAT_FUSED / 23.0`)
-**LoRa module:** `U401` Ai-Thinker Ra-02 433 MHz (SX1278) – **not part of the initial bring-up** (soldering stage 7 deferred; `LORA-01..05` run after `U401` is soldered)
-**Role of this document:** Reference specification per test ID (method, pass criterion, primary source) for every assembled board. The step-by-step run order is in `plan/PROCEDURE.md`. Test IDs are aligned with `production/03-documentation/ASSEMBLY-NOTES.md` (tests B1–B17, firmware obligations F1–F11).
+**LoRa module:** `U401` Ai-Thinker Ra-02 433 MHz (SX1278) – **not part of the first bring-up**; `LORA-01..05` run after `U401` is soldered
+This file gives the method, pass criterion and source for each test ID; the run order is in `plan/PROCEDURE.md`. The IDs refer to `production/03-documentation/ASSEMBLY-NOTES.md` (tests B1–B17, firmware requirements F1–F11).
 
 ---
 
-## 1. Test Classification, Bench Constraints, and Safety Rules
+## 1. Tags and Safety Rules
 
-### 1.1 Classification Legend
+### 1.1 Tags
 - **Execution Mode:**
   - `AUTO`: Executed by test firmware and/or host Python script over USB (`J201`) with no manual probing or switching during the test.
   - `OWNER`: Requires physical owner action (power adjustment, cable orientation, jumper wire, multimeter/logic analyzer probing, or pad shorting).
@@ -21,21 +21,21 @@
   - **[SERIES-LEAD]**: Needs the ammeter in series with the `+` supply lead to `J101` pin 1 (`PWR-03`, `SLP-01`).
   - **[JUMPER]**: Needs a temporary wire/tweezers short on `J504` (`BTN-01`, `BTN-02`), `C204` (`RST-03`), or `R202` (`RST-04`).
 
-### 1.2 Hardware Baseline & Known Unchecked As-Built Items (Board 1)
+### 1.2 What to Know About the Hardware
 From `production/03-documentation/ASSEMBLY-NOTES.md`:
-1. **`U401` (Ra-02) not fitted yet:** `GPIO11` (MOSI), `GPIO12` (SCK), `GPIO13` (MISO), `GPIO14` (DIO0), `GPIO15` (RST), and `GPIO21` (DIO1) are floating on the PCB. `GPIO10` (NSS) is pulled HIGH to `+3V3` by `R401` (10 kOhm) if `R401` is fitted.
+1. **`U401` (Ra-02) is not fitted on board 1; on boards 2 and 3 its fitment is not confirmed (`RESULTS.md`).** Without the module `GPIO11` (MOSI), `GPIO12` (SCK), `GPIO13` (MISO), `GPIO14` (DIO0), `GPIO15` (RST), and `GPIO21` (DIO1) are floating on the PCB. `GPIO10` (NSS) is pulled HIGH to `+3V3` by `R401` (10 kOhm) if `R401` is fitted.
 2. **`U101` marking to verify (`C3801S` vs `C3801F`/`C801FS`):** Both the `SDDAR` (PFM) and the `FSDDAR` (forced PWM) variant fit the footprint. Both regulate `+3V3` properly, but forced PWM draws ~1–6 mA in deep sleep instead of ~40 uA. Check top marking visually in `PWR-01` and confirm via `SLP-01`.
 3. **No hardware `RESET` or `BOOT` buttons.** Recovery points are `C204` pads for reset (`EN` = pad 1 at `(9.5, 11.3)`, `GND` = pad 2 at `(9.5, 9.7)`) and `R202` pad 2 for download mode (`BOOT = GPIO0` at `(48.8, 15.0)` – pad 1 next to it is `+3V3`, never bridge pads 1 and 2 of `R202`).
 4. **Always-on voltage divider (F5):** `R304` (220 kOhm 0.1%) + `R305` (10 kOhm 0.1%) draw `V_BAT / 230 kOhm` continuously (~52 uA at 12 V, ~104 uA at 24 V).
 
-### 1.3 Bench Safety Rules (Mandatory)
+### 1.3 Safety Rules
 1. **No current-limited lab PSU / no standalone oscilloscope:** Owner bench uses a 12 V 1.5 A router PSU (plus LM2596 module when lower voltages like 6 V are needed) and an **ANENG AOS03** multimeter. **Always verify polarity at `J101`** (square pad = `BAT +`, round pad = `BAT -`) with the DMM before powering on.
 2. **ANENG AOS03 meter jack rule:** No jack detection. Mode key (`F1 = V`, `F3 = A`, `F4 = mA`) must match the jack (`V`, `10A`, `mA`). Always start current measurements on the `10A` jack; use the `mA` jack (250 mA fuse) **only** for idle and deep-sleep currents that the `10A` jack has shown to be below 100 mA, and end a sleep test on it by unplugging the supply, not by the timer wake. Never run `load` on the `mA` jack. Put the red lead back into `V` immediately after current work.
 3. **USB is NOT a power input (B15):** `VBUS_USB` feeds only `U203` pin 5. Always power `J101` first, then plug USB-C (`J201`).
 4. **Never touch `GPIO35`, `GPIO36`, `GPIO37`:** Internally connected to the 8 MB Octal SPI PSRAM on `U201` (N16R8).
 5. **`GAUGE_EN` voltage limit (F6):** Never assert `GAUGE_EN` (`GPIO38`) with a voltmeter module connected above `30.0 V`. Test firmware refuses `gauge on` if ADS1115 reads `> 30.0 V` (the higher of the calibrated and the uncalibrated value), `< 4.5 V` or not at all. A timer ends the on-window after 20 s independently of running commands. The voltage is rechecked every 0.5 s while the command line is idle and on each ADC reading of a running command; a command that reads no ADC (for example `btn_watch`) leaves only the 20 s limit, so never raise the supply while the gauge is on. **Remove the voltmeter from `J503` before `all_auto`, `gpio_matrix` and `pinprobe`:** they switch neighbouring pins, and a solder bridge to `GPIO39` can raise `GAUGE_EN` for a short time without the 20 s timer. The matrix and `pinprobe 38` take a new voltage reading first and are refused above `30.0 V`; without a usable reading they need the token `J503_OPEN` (nothing connected to `J503`). The reading is taken once, so this remains a risk of the hardware when the supply rises during the test.
 6. **Logic analyzer isolation:** USB-powered from the laptop only; never connect to mains-referenced circuits; never probe nodes above 5 V (`VBAT_FUSED`, `VIN_PROT`, `V_GAUGE`, `GAUGE_SENSE` are at battery voltage – **logic analyzer is for 3.3 V logic only**, never touch `J101` or `J503` pins 1/3 with the logic analyzer!).
-7. **LoRa TX safety (after `U401` is fitted):** Never transmit without a 433 MHz antenna on `U401` U.FL. The two transmitting commands (`lora_tx_low`, `i2c_stress`) need the explicit `ANTENNA_FITTED` token and use `+2 dBm` at `433.92 MHz`. `i2c_stress` limits its own duty cycle to `<= 1 %`; `lora_tx_low` sends one packet of about 40 ms, so leave at least 5 s between two calls.
+7. **LoRa TX safety (after `U401` is fitted):** Never transmit without a 433 MHz antenna on the Ra-02 IPEX connector. The two transmitting commands (`lora_tx_low`, `i2c_stress`) need the explicit `ANTENNA_FITTED` token and use `+2 dBm` at `433.92 MHz`. `i2c_stress` limits its own duty cycle to `<= 1 %`; `lora_tx_low` sends one packet of about 40 ms, so leave at least 5 s between two calls.
 
 ### 1.4 Reference Firmware Commands (`fw/src/cli.cpp`)
 Every output line is one JSON record `{"test":"...","result":"PASS|FAIL|INFO","data":{...}}`. Send via `host/setpat.py` or `host/hold.py` (DTR/RTS low, no reset). Test IDs without a command below (`PWR-*`, `USB-*`, `MCU-01`, `RST-02`, `RST-03`) are bench checks without a firmware record; `ADC-04`, `GAUGE-01` and `GAUGE-03` are judged by the owner from meter readings.
@@ -57,29 +57,20 @@ Every output line is one JSON record `{"test":"...","result":"PASS|FAIL|INFO","d
 
 ---
 
-## 2. Master Execution Order
+## 2. What the Suites Contain
 
-1. **Phase 0 – Pre-Power Inspection & Safety (unpowered, DMM):**
-   - `PWR-01` part A (visual orientation + rail resistance + `D101`/`D102` diode checks + `GAUGE-01` pre-power `B13` check).
-2. **Phase 1 – First Power, USB & First Proof (12 V on `J101`, then USB-C):**
-   - `PWR-01` part B (`VIN_PROT`, `+3V3`, `EN`) -> `PWR-03` blank-flash current (if series break fitted) -> `PWR-02` (USB-only isolation) -> `USB-01` -> `MCU-01` -> flash test firmware -> `LED-01` & `LED-02` blink proof.
-3. **Phase 2 – Automatic Test Suite (operator over USB, no jumpers):**
-   - `all_auto`: `RST-01`, `RST-04` (auto), `MCU-02..05`, `MEM-01..02`, LED blink (visual, record `LED-BOTH`), `GPIO-01..03`, `GPIO-OD` (`odtest 8/9`), `I2C-01`, `ADC-01`, `ADC-02`, `ADC-06`, `BTN-01` (idle), `LORA-01` (informational without `U401`; with it also `LORA-02` and `LORA-03`), `RF-01`, `RF-02`.
-   - `all_ext`: `ADC-06`, `ADC-05`, `GAUGE-05`, `RF-04`, `MCU-05`, `I2C-02` (15 s), `THM-01` (20 s).
-   - `ads_noise 100 LOAD`: `ADC-02` under load (B9).
-4. **Phase 3 – Interactive Owner Bench Session (DMM + single jumper, no rewiring):**
-   - `LED-01..02` -> `GAUGE-01..02` (`J503` off/on/sense) -> `BTN-01..02` (`J504` jumper & deep-sleep wake) -> `ADC-03` (DMM vs ADS1115 at 12 V, optional 6 V via LM2596) -> `PWR-01` loaded (`+3V3` under `load 60`) & `THM-01` -> `USB-01` (180 deg flip) -> `PWR-05` (hot plug x5) -> `USB-02` (host off / hibernate) -> `RST-03` (manual `C204` reset) -> `RST-04` (manual `R202` download mode).
-5. **Phase 4 – Supply Current & Deep Sleep (series ammeter in `J101` `+` lead):**
-   - `PWR-03` (idle, `load 60`, `gauge on`) -> `SLP-01` (deep sleep 120 s on `mA` jack; also confirms `U101` PFM vs forced PWM).
-6. **Phase 5 – Endurance & Optional / Deferred Tests:**
-   - `LNG-01` (`long 30` unattended) -> optional `PWR-04` (6 V / 24 V sweep), `GAUGE-03` (connected voltmeter module, B6/B7), `GAUGE-04` (30.5 V lockout B16; B17 skip unless sacrificial), `PWR-06` (reverse polarity B4, last & optional).
-   - **After `U401` (Ra-02) is soldered:** `LORA-01..05` + `I2C-03` (B14) + re-run `GPIO-01..02` + `SLP-01` (verify Ra-02 sleep current).
+The run order is in `PROCEDURE.md`.
+
+- `all_auto`: `RST-01`, `RST-04` (auto), `MCU-02..05`, `MEM-01..02`, LED blink (visual, record `LED-BOTH`), `GPIO-01..03`, `GPIO-OD` (`odtest 8/9`), `I2C-01`, `ADC-01`, `ADC-02`, `ADC-06`, `BTN-01` (idle), `LORA-01` (informational without `U401`; with it also `LORA-02` and `LORA-03`), `RF-01`, `RF-02`.
+- `all_ext`: `ADC-06`, `ADC-05`, `GAUGE-05`, `RF-04`, `MCU-05`, `I2C-02` (15 s), `THM-01` (20 s).
+- `ads_noise 100 LOAD`: `ADC-02` under load (B9).
+- **After `U401` (Ra-02) is soldered:** `LORA-01..05` + `I2C-03` (B14) + re-run `GPIO-01..02` + `SLP-01` (verify Ra-02 sleep current).
 
 Open items not measurable with the current bench instruments (need oscilloscope or >30 V lab PSU): `+3V3` short-burst droop at `U201` pad 2 (B1), `U101` VIN/SW/output switching ripple at 388 kHz (B10/B11), `D102` transient overshoot at 29.5 V hot plug (B3).
 
 ---
 
-## 3. Detailed Test Specifications
+## 3. Tests
 
 ### Block 1: Power Path (`PWR-01`..`PWR-06`)
 
@@ -272,7 +263,7 @@ Open items not measurable with the current bench instruments (need oscilloscope 
 - **Pass Criterion:** >= 300 ADS1115 conversions while a Wi-Fi scan is running (`reads_in_scan`), at least one completed and no failed scan, no abort, **0 I2C errors**.
 
 #### `I2C-03` – I2C Bus Integrity During Simultaneous Wi-Fi + LoRa TX (B14) – `[DEFERRED-LORA]`
-- **Type:** `AUTO` (`i2c_stress 120 ANTENNA_FITTED`), only after `U401` is soldered and the 433 MHz antenna is on U.FL
+- **Type:** `AUTO` (`i2c_stress 120 ANTENNA_FITTED`), only after `U401` is soldered and the 433 MHz antenna is on its IPEX connector
 - **Status:** the firmware part is compiled for the target and its decisions are unit-tested on the host; it has not run on a board.
 - **Purpose:** Verify zero I2C NACKs or timeouts while a Wi-Fi scan runs and a LoRa packet is on air (`ASSEMBLY-NOTES.md` B14).
 - **Method:** The `I2C-02` loop runs for 120 s (minimum 60 s). Between conversions the firmware starts non-blocking 12-byte packets (`+2 dBm`, `433.92 MHz`, SF7, 125 kHz, about 40 ms each) and takes the end of a packet from `DIO0`. A packet starts only when the airtime including it stays within 1 % of the time since the command started, so the first one follows after about 4 s and 120 s hold at most about 29 packets. A conversion counts as `reads_on_air` only when one scan and one packet cover it from start to end.
@@ -424,13 +415,13 @@ Open items not measurable with the current bench instruments (need oscilloscope 
 
 ---
 
-### Block 11: LoRa Ra-02 (`LORA-01`..`LORA-05`) – `[DEFERRED-LORA: U401 NOT FITTED]`
+### Block 11: LoRa Ra-02 (`LORA-01`..`LORA-05`) – `[DEFERRED-LORA]`
 
-**Pre-solder check (can be done NOW before soldering `U401`):**
+**Before soldering `U401`:**
 - Verify `U401` pad 3 reads `+3V3` (`3.22–3.45 V`) when powered, pads 1, 2, 9, 16 read `0 Ohm` to `TP103` (`GND`), and `R401` (10 kOhm), `C401` (10 uF), `C402` (100 nF) are fitted.
 - Before soldering `U401`, inspect its underside for exposed copper over F.Cu tracks (`ASSEMBLY-NOTES.md` Stage 7; keep a photo with the local records).
 
-**Tests to run immediately after `U401` (Ra-02) is soldered (with 433 MHz antenna on U.FL):**
+**After soldering `U401` (with the 433 MHz antenna on its IPEX connector):**
 - **`LORA-01` – SPI & Chip ID (`lora_id`):** Reads SX1278 `RegVersion` (`0x42`) == **`0x12`** over FSPI (`NSS=10, MOSI=11, SCK=12, MISO=13`).
 - **`LORA-02` – Hardware Reset (`lora_reset_test`, F11):** Drives `GPIO15` LOW for >= 100 us, returns `GPIO15` to **input (high-Z, never driven HIGH)**, waits >= 5 ms. A register changed before the pulse must be back at its default (`reg_restored`) and `RegVersion == 0x12`.
 - **`LORA-03` – Channel Activity Detection (`lora_cad`):** Starts one channel activity detection and requires `CadDone` on `DIO0` (`GPIO14`) within 100 ms. `activity_dio1` reports `DIO1` (`GPIO21`), which rises only when a LoRa signal is present, so a `PASS` does not prove the `DIO1` joint. Repeat `lora_cad` after another `lora_reset_test`: it passes only if the firmware sets the radio up again after a reset.

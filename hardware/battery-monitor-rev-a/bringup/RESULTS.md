@@ -3,10 +3,9 @@
 Three boards were assembled and tested on 2026-12-01 with one test-firmware build
 (`build_date` `Dec  1 2026 12:54:10` in the firmware's `info` line on all three boards).
 
-**Basis of the numbers.** They are summary values that the owner transcribed from local bench
-logs. The logs contain device identifiers and are not published, so the values cannot be checked
-from this repository. No third party has verified them, and CI only compiles the firmware and
-runs host tests.
+**Where the numbers come from.** They are summary values copied by hand from local bench logs. The logs
+contain device identifiers and are not published, so the values cannot be checked from this
+repository and nobody else has verified them. CI only compiles the firmware and runs host tests.
 
 **Firmware changes since that build.** The firmware in `fw/` was changed afterwards: gauge
 cut-off timer, `stop` during a running command, noise test under load, calibration check, I2C
@@ -21,7 +20,7 @@ run on a board, so the table below does not cover it. Rerun stage A before stage
 | Stage | Board 1 | Board 2 | Board 3 |
 |---|---|---|---|
 | A: unattended checks over USB | **pass** | **pass** | **pass** |
-| B: bench measurements by the owner (supply, button, voltmeter output, calibration, sleep current, 30-minute run) | **pending** | **pending** | **pending** |
+| B: bench measurements (supply, button, voltmeter output, calibration, sleep current, 30-minute run) | **pending** | **pending** | **pending** |
 | C: LoRa module `U401` (`LORA-01` to `LORA-05`, `I2C-03`) | **pending**, `U401` not fitted | **pending**, fitment not confirmed | **pending**, fitment not confirmed |
 
 Stage A means the two suites `all_auto` and `all_ext`. The other steps of section 3 of the
@@ -60,10 +59,10 @@ Counting the raw result lines of a log therefore gives other totals.
 
 - **Board 1:** LEDs `D501` and `D502` were fitted reversed and stayed dark under `led blink`.
   Both were resoldered on 2026-12-01 and then blinked. `U401` is not fitted.
-- **Board 2:** no rework. `U401` gave no SPI response (`0x00`); check whether it is fitted
-  before stage C.
+- **Board 2:** no rework. `D502` was confirmed with `led alert on`, because the result of the blink
+  test was uncertain. `U401` gave no SPI response (`0x00`); check whether it is fitted before stage C.
 - **Board 3:** no rework. `U401` gave no SPI response (`0x00`); check whether it is fitted
   before stage C.
 
-Stage B and C rows are added here after the owner's bench session, following
+Stage B and C rows are added here after the bench session, following
 [`plan/PROCEDURE.md`](plan/PROCEDURE.md).

@@ -5,10 +5,9 @@ Test firmware, host scripts and a test plan for the first power-up of a hand-ass
 The firmware speaks a JSON-line command line over USB; the host scripts drive it, and
 `run_auto.py` saves the log of a suite.
 
-Status: the owner reports that stage A (the suites `all_auto` and `all_ext`) passed on three
-boards on 2026-12-01 with an earlier build of this firmware; the raw logs are not published.
-Later changes to the firmware are compiled for the target but have not run on a board. Stage B
-(bench measurements) and stage C (LoRa module) are pending. See [`RESULTS.md`](RESULTS.md).
+Stage A (the suites `all_auto` and `all_ext`) passed on three boards on 2026-12-01 with an earlier
+build of this firmware; the raw logs are not published. Later changes are compiled for the target but
+have not run on a board. Stage B (bench measurements) and stage C (LoRa module) are pending. See [`RESULTS.md`](RESULTS.md).
 
 ## Layout
 
@@ -22,7 +21,7 @@ Later changes to the firmware are compiled for the target but have not run on a 
 | `host/` | Python runners: `run_auto.py`, `setpat.py`, `hold.py`, `watchboot.py`; verdict logic `suite_check.py` with its tests |
 
 Board CAD files (`../*.kicad_*`) are read-only during bring-up. Test IDs `B1` to `B17` and
-firmware obligations `F1` to `F11` refer to
+firmware requirements `F1` to `F11` refer to
 [`ASSEMBLY-NOTES.md`](../production/03-documentation/ASSEMBLY-NOTES.md).
 
 ## Build the test firmware
@@ -73,8 +72,8 @@ Run the scripts below with the same Python (`.venv/bin/python host/...`):
 `setpat.py` and `hold.py` open the port with DTR and RTS low, so the ESP32-S3 is not reset.
 `run_auto.py` exits with 0 only for a complete run without a failure, 1 for a failed check or a
 stopped suite and 2 for an incomplete run (a missing, repeated, unexpected or unreadable
-record, a skipped check, a lost port). Once `U401` is soldered, add `--u401-fitted`: a module that gives no answer is then a failure
-and not only information.
+record, a skipped check, a lost port). Once `U401` is soldered, add `--u401-fitted`: a module that
+gives no answer is then a failure and not only information.
 
 `stop` (or Ctrl-C sent to the firmware) also works while a command runs: it switches `GAUGE_EN` and
 both LEDs off and releases `LORA_RST`, prints a `STOP` record and ends the command. Commands that
@@ -82,8 +81,8 @@ run for seconds check the input at least every 0.1 s; a short one finishes first
 Switching Wi-Fi, the access point or Bluetooth on or off is a single step of the radio driver:
 `stop` acts after it. These times follow from the code and have not been measured on a board.
 A check with an automatic verdict that `stop` ends early reports `FAIL`. Any other line sent during a
-running command is discarded. If a host script still holds the port,
-end it with Ctrl-C first; this alone does not stop the firmware command.
+running command is discarded. If a host script still holds the port, end it with Ctrl-C first; this
+alone does not stop the firmware command.
 Send `help` to the firmware for the full command list; every output line is JSON
 `{"test", "result", "data"}`.
 
@@ -105,5 +104,5 @@ Send `help` to the firmware for the full command list; every output line is JSON
   reading they need the token `J503_OPEN`, which confirms that nothing is connected.
 - Never touch `GPIO35` to `GPIO37`: they are the module's internal PSRAM bus. The firmware is
   built without `-DBOARD_HAS_PSRAM` (F1).
-- Once `U401` is fitted, never transmit without a 433 MHz antenna on the U.FL connector; the
+- Once `U401` is fitted, never transmit without a 433 MHz antenna on the Ra-02 IPEX connector; the
   transmitting commands (`lora_tx_low`, `i2c_stress <s> ANTENNA_FITTED`) require that token.
