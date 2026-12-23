@@ -4,12 +4,13 @@ Upload `battery-monitor-rev-a-gerbers.zip` to JLCPCB (Standard PCB/PCBA). The sa
 No factory assembly: the boards are hand-assembled (JLCPCB offers no PCB assembly for delivery to Ukraine; do not tick
 "PCB Assembly" anywhere).
 
-**Rule for this order (owner, 2026-10-26): the board is a JLCPCB standard 4-layer board and is ordered with the quote
+**Rule for this order (2026-10-26): the board is a JLCPCB standard 4-layer board and is ordered with the quote
 page defaults. Change only what the table "JLCPCB quote page" names; every other option stays at its default. Any option
 that adds a line to "Charge Details" (other than the PCB price itself, the stencil and the build time at $0) is a
 mistake: undo it.**
 
-Source: installed board `cf1b4365` (2026-10-26, JLCPCB-standard round, `../../evidence/jlc-standard-20261026/report.md`).
+Source: installed board `cf1b4365` (2026-10-26, JLCPCB-standard round). The board file in this repository, `12b7c9ed`
+(2026-12-22), differs in texts only; its Gerber and drill export is identical apart from date lines.
 Against the previous board `0eb3bae2` only the 12 thermal-pad holes of U201 (ESP32-S3-WROOM-1 pad 41) changed from
 0.20 to 0.30 mm (pad copper 0.6 mm unchanged): 0.20 mm holes put the order into JLCPCB's "Min via hole size 0.2 mm"
 tier, which on 2026-10-26 added $16.93 for the drill, a forced 4-wire Kelvin test ($16.75) and FR4 TG155 instead of TG135
